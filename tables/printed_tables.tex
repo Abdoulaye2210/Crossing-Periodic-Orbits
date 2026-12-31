@@ -1,0 +1,448 @@
+% the tables as they are printed in the paper, cut out of its LaTeX source; audit_tables.py compares them with a second computation
+
+\label{thm:main-filippov}
+\begin{tabular}{c r r c c}
+\toprule
+$k$ & \multicolumn{1}{c}{$\theta_k^+$} & \multicolumn{1}{c}{$\theta_k^-$} & $\tau_k$ & $\mu_k$\\
+\midrule
+$1$ & $2.3397260505$ & $-49.190474370$ & $5.1567275750$ & $1.529889259$\\
+$2$ & $18.660027280$ & $-266.39945608$ & $5.7551975403$ & $0.8264427154$\\
+$3$ & $134.77428211$ & $-1844.2680507$ & $5.9446878670$ & $1.250419370$\\
+\bottomrule
+\end{tabular}
+
+\begin{table}[ht]
+\caption{Main notation.}\label{tab:notation}
+\small\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}l p{0.56\textwidth}@{}}
+\toprule
+symbol & meaning\\
+\midrule
+$H(\kappa,s)$, $\Sigma$ & hyperplane $\{u_\kappa=s\}$; switching set\\
+$\cR_\sigma$, $\mathcal I_\sigma$, $g^\sigma$ & region, its defining triples, its vector field\\
+$M$, $(\sigma_1,\dots,\sigma_M)$, $H_j=H(\kappa_j,s_j)$ & number of segments, itinerary, switching hyperplanes\\
+$\gamma_j$, $\tau_j$, $q_j$, $\tau$ & arcs, durations, switching points, period\\
+$S_j$, $P$ & number of pieces of the segment $j$, number of all pieces\\
+$j(p)$, $\gamma^p$ & segment that contains the piece $p$, arc on the piece $p$\\
+$\theta_j$, $\lambda_j$, $a^p_i$ & coordinates of $q_j$ in $H_j$, half the duration of a piece, Chebyshev coefficients\\
+$\nu$, $\omega_k$, $\lone$ & weight $\nu=2$, weights $\omega_0=1$, $\omega_k=2\nu^k$, weighted $\ell^1$ space\\
+$X$, $\cC$, $\Pi_m$, $X_m$, $N$ & space of unknowns, its components, projection, its range, $N=\dim X_m$\\
+$F$, $F_m$ & zero-finding map, its Galerkin projection\\
+$A_m$, $\Adag$, $A$ & approximate inverse of $DF_m(\bx)$; approximations of $DF(\bx)$ and of its inverse (Section~\ref{sec:NK})\\
+$Y$, $Z_0,\dots,Z_3$, $\radp(r)$ & bounds of Theorem~\ref{thm:bounds}, radii polynomial \eqref{eq:radpol}\\
+$r_{\min}$, $r_{\max}$ & radii at which $\radp(r)<0$ is verified\\
+$U_{j,l}$, $L_j$ & boxes of the itinerary certificate, their number\\
+$\mathcal P$, $\mu$, $\mathcal M$ & return map, Floquet multipliers, product of matrix exponentials\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Filippov system \eqref{eq:filippov}: data of the proofs, with one column for each orbit. Truncation order $m$, number $N$ of unknowns, bounds of
+Theorem~\ref{thm:bounds}, radii with $\radp(r_{\min})<0$ and $\radp(r_{\max})<0$, and numbers of boxes of the
+itinerary certificate on the two arcs.}\label{tab:F-proof}
+\small\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+ & $\Gamma_0$ & $\Gamma_1$ & $\Gamma_2$ & $\Gamma_3$\\
+\midrule
+truncation order $m$ & $24$ & $24$ & $32$ & $64$\\
+unknowns $N$ & $100$ & $100$ & $132$ & $260$\\
+\addlinespace
+$Y$ & $2.8\cdot 10^{-13}$ & $5.3\cdot 10^{-14}$ & $3.1\cdot 10^{-13}$ & $5.6\cdot 10^{-13}$\\
+$Z_0$ & $2.2\cdot 10^{-12}$ & $2.8\cdot 10^{-12}$ & $2.7\cdot 10^{-11}$ & $3.0\cdot 10^{-10}$\\
+$Z_1$ & $0.535$ & $0.471$ & $0.316$ & $0.155$\\
+$Z_2$ & $5.0\cdot 10^{2}$ & $1.9\cdot 10^{3}$ & $4.7\cdot 10^{3}$ & $3.8\cdot 10^{3}$\\
+$Z_3$ & $7.0\cdot 10^{-3}$ & $2.2\cdot 10^{-1}$ & $2.7\cdot 10^{-1}$ & $1.1\cdot 10^{-1}$\\
+\addlinespace
+$r_{\min}$ & $5.9\cdot 10^{-13}$ & $1.1\cdot 10^{-13}$ & $4.5\cdot 10^{-13}$ & $6.7\cdot 10^{-13}$\\
+$r_{\max}$ & $9.3\cdot 10^{-4}$ & $2.7\cdot 10^{-4}$ & $1.4\cdot 10^{-4}$ & $2.2\cdot 10^{-4}$\\
+\addlinespace
+boxes & $32+8$ & $16+8$ & $8+8$ & $8+16$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Filippov system \eqref{eq:filippov}: enclosures of the switching points $(\theta^\pm,1)$, of the minimal
+period $\tau$ and of the Floquet multiplier $\mu$. For $\Gamma_0$ the landing point is $(\theta_0^+,1)$.}\label{tab:F-orbits}
+\small\setlength{\tabcolsep}{14pt}
+\begin{tabular}{@{}c c l@{}}
+\toprule
+orbit & quantity & \multicolumn{1}{c}{enclosure}\\
+\midrule
+$\Gamma_0$ & $\theta^-$ & $-37.4422734517462 \pm 6.0\cdot 10^{-13}$\\
+ & landing point & $0.5316372365231 \pm 6.0\cdot 10^{-13}$\\
+ & $\tau$ & $5.526252804520 \pm 2.8\cdot 10^{-12}$\\
+\addlinespace
+$\Gamma_1$ & $\theta^+$ & $2.3397260505113 \pm 1.3\cdot 10^{-13}$\\
+ & $\theta^-$ & $-49.1904743701278 \pm 1.3\cdot 10^{-13}$\\
+ & $\tau$ & $5.1567275750365 \pm 4.5\cdot 10^{-13}$\\
+ & $\mu$ & $1.529889258566 \pm 1.4\cdot 10^{-12}$\\
+\addlinespace
+$\Gamma_2$ & $\theta^+$ & $18.6600272799042 \pm 4.8\cdot 10^{-13}$\\
+ & $\theta^-$ & $-266.3994560791994 \pm 4.6\cdot 10^{-13}$\\
+ & $\tau$ & $5.755197540259 \pm 2.1\cdot 10^{-12}$\\
+ & $\mu$ & $0.826442715445 \pm 2.9\cdot 10^{-12}$\\
+\addlinespace
+$\Gamma_3$ & $\theta^+$ & $134.7742821143993 \pm 7.1\cdot 10^{-13}$\\
+ & $\theta^-$ & $-1844.2680506942950 \pm 7.0\cdot 10^{-13}$\\
+ & $\tau$ & $5.944687866962 \pm 3.0\cdot 10^{-12}$\\
+ & $\mu$ & $1.250419369569 \pm 6.2\cdot 10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{The four orbits of the Filippov system for $\beta\in[0.79,0.84]$, with one column for each orbit: truncation order $m$, number of parameter
+intervals, smallest and largest length $2h$ of an interval, enclosures of the ranges of $\theta^-$, of $\theta^+$ and of the multiplier for
+$\beta\in[0.79,0.84]$, rounded outwards, and computing time in seconds.}\label{tab:branches}
+\footnotesize\setlength{\tabcolsep}{9pt}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+ & $\Gamma_0$ & $\Gamma_1$ & $\Gamma_2$ & $\Gamma_3$\\
+\midrule
+truncation order $m$ & $24$ & $24$ & $28$ & $32$\\
+intervals & $363$ & $4549$ & $9751$ & $5680$\\
+\addlinespace
+smallest length $2h$ & $2.0\cdot 10^{-6}$ & $1.0\cdot 10^{-6}$ & $1.2\cdot 10^{-7}$ & $1.9\cdot 10^{-6}$\\
+largest length $2h$ & $2.3\cdot 10^{-4}$ & $3.7\cdot 10^{-5}$ & $8.5\cdot 10^{-6}$ & $1.2\cdot 10^{-5}$\\
+\addlinespace
+range of $\theta^-$ & $[-38.89,\,-31.83]$ & $[-73.90,\,-46.16]$ & $[-318.60,\,-117.90]$ & $[-2801.63,\,-1623.44]$\\
+range of $\theta^+$ & $[-0.59,\,0.82]$ & $[1.90,\,5.17]$ & $[8.87,\,21.86]$ & $[114.68,\,233.75]$\\
+range of $\mu$ &  & $[1.136,\,1.572]$ & $[0.813,\,0.907]$ & $[1.200,\,1.368]$\\
+\addlinespace
+time & $22$ & $263$ & $811$ & $612$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Chua's circuit \eqref{eq:chua-circuit} in the spiral regime: word, number $k$ of returns, minimal period $\tau$ and Floquet
+multipliers $\mu_1,\mu_2$ of the $\NorbS$ orbits.}\label{tab:S-orbits}
+\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}l r l l l@{}}
+\toprule
+word & $k$ & \multicolumn{1}{c}{$\tau$} & \multicolumn{1}{c}{$\mu_1$} & \multicolumn{1}{c}{$\mu_2$}\\
+\midrule
+$\mathtt{1}$ & $1$ & $6.624299771$ & $-1.743226147$ & $-5.67571\cdot 10^{-3}$\\
+\addlinespace
+$\mathtt{01}$ & $2$ & $13.09044201$ & $-2.208149971$ & $-2.74771\cdot 10^{-5}$\\
+\addlinespace
+$\mathtt{0111}$ & $4$ & $26.23944853$ & $-4.672021717$ & $-8.99472\cdot 10^{-10}$\\
+\addlinespace
+$\mathtt{010111}$ & $6$ & $39.37300430$ & $10.05491693$ & $2.83729\cdot 10^{-14}$\\
+$\mathtt{011111}$ & $6$ & $39.43974017$ & $-9.757841186$ & $-3.48487\cdot 10^{-14}$\\
+\addlinespace
+$\mathtt{01010111}$ & $8$ & $52.44177443$ & $-22.45808664$ & $-7.26464\cdot 10^{-19}$\\
+$\mathtt{01011111}$ & $8$ & $52.61538483$ & $21.50194379$ & $1.22598\cdot 10^{-18}$\\
+$\mathtt{01111111}$ & $8$ & $52.66725227$ & $-21.77118922$ & $-1.40181\cdot 10^{-18}$\\
+\addlinespace
+$\mathtt{010111111}$ & $9$ & $59.24419531$ & $-15.38303102$ & $-1.66263\cdot 10^{-20}$\\
+$\mathtt{011111111}$ & $9$ & $59.26817126$ & $18.05520777$ & $1.52228\cdot 10^{-20}$\\
+\addlinespace
+$\mathtt{0101010111}$ & $10$ & $65.54157205$ & $49.31808935$ & $2.05738\cdot 10^{-23}$\\
+$\mathtt{0101011111}$ & $10$ & $65.66738382$ & $-46.93927507$ & $-3.02620\cdot 10^{-23}$\\
+$\mathtt{0101110111}$ & $10$ & $65.59878775$ & $-47.37170054$ & $-2.44489\cdot 10^{-23}$\\
+$\mathtt{0101111111}$ & $10$ & $65.86419015$ & $52.5114686$ & $4.84872\cdot 10^{-23}$\\
+$\mathtt{0111011111}$ & $10$ & $65.68734449$ & $45.80516951$ & $3.20990\cdot 10^{-23}$\\
+$\mathtt{0111111111}$ & $10$ & $65.90737454$ & $-54.84189220$ & $-5.26127\cdot 10^{-23}$\\
+\addlinespace
+$\mathtt{01011111111}$ & $11$ & $72.49005531$ & $-69.3236850$ & $-3.61113\cdot 10^{-25}$\\
+$\mathtt{01111111111}$ & $11$ & $72.52395601$ & $75.63961684$ & $3.65843\cdot 10^{-25}$\\
+\addlinespace
+$\mathtt{010101010111}$ & $12$ & $78.62768294$ & $-109.1716707$ & $-5.57418\cdot 10^{-28}$\\
+$\mathtt{010101011111}$ & $12$ & $78.77549220$ & $103.7506216$ & $8.75253\cdot 10^{-28}$\\
+$\mathtt{010101110111}$ & $12$ & $78.67725105$ & $105.2277923$ & $6.45596\cdot 10^{-28}$\\
+$\mathtt{010101111111}$ & $12$ & $78.90933783$ & $-108.5017554$ & $-1.22931\cdot 10^{-27}$\\
+$\mathtt{010111011111}$ & $12$ & $78.81511864$ & $-101.4158935$ & $-9.83128\cdot 10^{-28}$\\
+$\mathtt{010111110111}$ & $12$ & $78.82584205$ & $-97.6018632$ & $-1.02947\cdot 10^{-27}$\\
+$\mathtt{010111111111}$ & $12$ & $79.11325927$ & $144.3327982$ & $1.72125\cdot 10^{-27}$\\
+$\mathtt{011101111111}$ & $12$ & $78.92329540$ & $105.3945923$ & $1.29257\cdot 10^{-27}$\\
+$\mathtt{011111111111}$ & $12$ & $79.15285689$ & $-153.0477018$ & $-1.82230\cdot 10^{-27}$\\
+\addlinespace
+$\mathtt{0101111111011111}$ & $16$ & $105.2873858$ & $-468.7409921$ & $-1.73968\cdot 10^{-36}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Chua's circuit \eqref{eq:chua-dimless} in the double scroll regime: itinerary, minimal period $\tau$ and Floquet
+multipliers $\mu_1,\mu_2$. The two orbits marked with an asterisk are invariant under $u\mapsto-u$. The data of the proofs are in
+Table~\ref{tab:D-proof}.}\label{tab:D-orbits}
+\small\setlength{\tabcolsep}{10pt}
+\begin{tabular}{@{}c c l l l@{}}
+\toprule
+orbit & itinerary & \multicolumn{1}{c}{$\tau$} & \multicolumn{1}{c}{$\mu_1$} & \multicolumn{1}{c}{$\mu_2$}\\
+\midrule
+$\Do_{0}^*$ & $ab$ & $2.483054804$ & $2.325109777$ & $5.51950\cdot 10^{-4}$\\
+$\Do_{1}$ & $a$ & $2.425509167$ & $-3.219291097$ & $-4.11996\cdot 10^{-3}$\\
+$\Do_{2}$ & $a^{2}$ & $7.002921264$ & $-18.40011480$ & $-2.02073\cdot 10^{-9}$\\
+$\Do_{3}$ & $a^{3}$ & $7.120968760$ & $27.92968424$ & $1.19868\cdot 10^{-8}$\\
+$\Do_{4}$ & $a^{3}$ & $9.399834405$ & $47.51623256$ & $3.64458\cdot 10^{-12}$\\
+$\Do_{5}^*$ & $a^{2}b^{2}$ & $10.76083164$ & $6.4745019$ & $3.79783\cdot 10^{-10}$\\
+$\Do_{6}$ & $a^{2}b^{2}$ & $10.84371466$ & $-8.954044$ & $-3.03987\cdot 10^{-10}$\\
+$\Do_{7}$ & $(a^{2}b^{2})^{2}$ & $21.62462726$ & $-63.52121$ & $-1.08001\cdot 10^{-19}$\\
+$\Do_{8}$ & $a^{6}b^{2}$ & $24.80333853$ & $-1502.95505$ & $-1.25041\cdot 10^{-27}$\\
+$\Do_{9}$ & $a^{4}b^{4}$ & $26.35645812$ & $194.95776$ & $1.56710\cdot 10^{-30}$\\
+$\Do_{10}$ & $a^{3}b^{6}$ & $29.07043899$ & $-10256.7479$ & $-1.03744\cdot 10^{-34}$\\
+$\Do_{11}$ & $a^{3}b^{3}a^{2}b^{2}$ & $27.08219472$ & $-12906.21392$ & $-6.29483\cdot 10^{-27}$\\
+$\Do_{12}$ & $a^{4}b^{7}$ & $26.85844163$ & $-54285.992$ & $-1.53332\cdot 10^{-29}$\\
+$\Do_{13}$ & $a^{3}b^{4}a^{2}b^{2}$ & $33.53189107$ & $31457.409$ & $7.35690\cdot 10^{-36}$\\
+$\Do_{14}$ & $a^{3}b^{5}a^{2}b^{2}$ & $34.76673435$ & $-257202.171$ & $-1.04783\cdot 10^{-35}$\\
+$\Do_{15}$ & $(a^{2}b^{2})^{3}$ & $37.13377896$ & $23812.1882$ & $2.42142\cdot 10^{-37}$\\
+$\Do_{16}$ & $(a^{2}b^{2})^{3}$ & $38.80740809$ & $-29703.0013$ & $-4.63558\cdot 10^{-41}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{The Lorenz system with a relay \eqref{eq:lorenz}: word, number $M$ of segments, minimal period $\tau$ and Floquet multipliers $\mu_1,\mu_2$ of the twelve
+orbits, and data of the proofs: number $P$ of pieces, number $N$ of unknowns, $Z_1$ and $r_{\min}$; $m=32$ in all cases. The orbits marked with an asterisk
+are invariant under $(x,y,z)\mapsto(-x,-y,z)$.}\label{tab:L-orbits}
+\footnotesize\setlength{\tabcolsep}{6.5pt}
+\begin{tabular}{@{}l c l l l r r c c@{}}
+\toprule
+word & $M$ & \multicolumn{1}{c}{$\tau$} & \multicolumn{1}{c}{$\mu_1$} & \multicolumn{1}{c}{$\mu_2$} & $P$ & $N$ & $Z_1$ & $r_{\min}$\\
+\midrule
+$\mathtt{LR}^*$ & $2$ & $1.550265325$ & $5.5149934$ & $1.14045\cdot 10^{-10}$ & $16$ & $1542$ & $0.084$ & $2.6\cdot 10^{-15}$\\
+$\mathtt{LLR}$ & $2$ & $2.291237900$ & $10.11366$ & $2.48757\cdot 10^{-15}$ & $21$ & $2022$ & $0.109$ & $1.2\cdot 10^{-13}$\\
+$\mathtt{LLLR}$ & $2$ & $3.002719137$ & $17.5124$ & $8.5989\cdot 10^{-20}$ & $28$ & $2694$ & $0.109$ & $2.2\cdot 10^{-13}$\\
+$\mathtt{LLRR}^*$ & $2$ & $3.061428461$ & $18.6921$ & $3.61134\cdot 10^{-20}$ & $28$ & $2694$ & $0.109$ & $1.4\cdot 10^{-13}$\\
+$\mathtt{LLLLR}$ & $2$ & $3.698086423$ & $29.41$ & $3.820\cdot 10^{-24}$ & $34$ & $3270$ & $0.119$ & $9.0\cdot 10^{-13}$\\
+$\mathtt{LLLRR}$ & $2$ & $3.790634138$ & $32.1750$ & $9.8562\cdot 10^{-25}$ & $36$ & $3462$ & $0.105$ & $5.8\cdot 10^{-14}$\\
+$\mathtt{LLRLR}$ & $4$ & $3.845969789$ & $56.068$ & $2.6551\cdot 10^{-25}$ & $36$ & $3468$ & $0.109$ & $1.2\cdot 10^{-13}$\\
+$\mathtt{LLLLLR}$ & $2$ & $4.382821520$ & $49.206$ & $1.9695\cdot 10^{-28}$ & $41$ & $3942$ & $0.101$ & $2.3\cdot 10^{-14}$\\
+$\mathtt{LLLLRR}$ & $2$ & $4.497611092$ & $51.569$ & $3.9145\cdot 10^{-29}$ & $42$ & $4038$ & $0.107$ & $1.5\cdot 10^{-13}$\\
+$\mathtt{LLLRLR}$ & $4$ & $4.563578844$ & $98.271$ & $8.3388\cdot 10^{-30}$ & $43$ & $4140$ & $0.109$ & $1.3\cdot 10^{-13}$\\
+$\mathtt{LLLRRR}^*$ & $2$ & $4.530453527$ & $57.169$ & $2.25413\cdot 10^{-29}$ & $42$ & $4038$ & $0.109$ & $1.2\cdot 10^{-13}$\\
+$\mathtt{LLRLRR}$ & $4$ & $4.605826058$ & $103.026$ & $4.4651\cdot 10^{-30}$ & $43$ & $4140$ & $0.110$ & $1.4\cdot 10^{-13}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Relative radius of the enclosure of the multiplier $\mu$ of the Filippov orbits and of the unstable
+multiplier $\mu_1$ of the orbits of Chua's circuit: by Theorem~\ref{thm:general} (columns G) and by
+Theorems~\ref{thm:planar} and \ref{thm:pwl} (columns E). For the three orbits marked with a dagger the column G was computed from a certificate with several
+pieces per segment.}\label{tab:general}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l c c @{\hspace{1.7em}} l c c @{\hspace{1.7em}} l c c@{}}
+\toprule
+orbit & G & E & orbit & G & E & orbit & G & E\\
+\midrule
+$\Gamma_1$ & $9\cdot 10^{-9}$ & $9\cdot 10^{-13}$ & $\mathtt{0101111111}$ & $4\cdot 10^{-6}$ & $3\cdot 10^{-10}$ & $\Do_{1}$ & $5\cdot 10^{-11}$ & $2\cdot 10^{-12}$\\
+$\Gamma_2$ & $6\cdot 10^{-8}$ & $4\cdot 10^{-12}$ & $\mathtt{0111011111}$ & $4\cdot 10^{-8}$ & $4\cdot 10^{-11}$ & $\Do_{2}$ & $2\cdot 10^{-7}$ & $2\cdot 10^{-11}$\\
+$\Gamma_3$ & $6\cdot 10^{-8}$ & $5\cdot 10^{-12}$ & $\mathtt{0111111111}$ & $2\cdot 10^{-7}$ & $5\cdot 10^{-11}$ & $\Do_{3}$ & $3\cdot 10^{-6}$ & $8\cdot 10^{-11}$\\
+$\mathtt{1}$ & $3\cdot 10^{-11}$ & $6\cdot 10^{-13}$ & $\mathtt{01011111111}$ & $2\cdot 10^{-5}$ & $5\cdot 10^{-10}$ & $\Do_{4}$ & $2\cdot 10^{-5}$ & $2\cdot 10^{-11}$\\
+$\mathtt{01}$ & $5\cdot 10^{-10}$ & $6\cdot 10^{-12}$ & $\mathtt{01111111111}$ & $4\cdot 10^{-7}$ & $6\cdot 10^{-11}$ & $\Do_{5}$ & $7\cdot 10^{-7}$ & $6\cdot 10^{-9}$\\
+$\mathtt{0111}$ & $3\cdot 10^{-9}$ & $2\cdot 10^{-11}$ & $\mathtt{010101010111}$ & $5\cdot 10^{-8}$ & $5\cdot 10^{-11}$ & $\Do_{6}$ & $2\cdot 10^{-5}$ & $3\cdot 10^{-8}$\\
+$\mathtt{010111}$ & $2\cdot 10^{-8}$ & $5\cdot 10^{-11}$ & $\mathtt{010101011111}$ & $6\cdot 10^{-8}$ & $8\cdot 10^{-11}$ & $\Do_{7}$ & $5\cdot 10^{-5}$ & $6\cdot 10^{-8}$\\
+$\mathtt{011111}$ & $2\cdot 10^{-8}$ & $3\cdot 10^{-11}$ & $\mathtt{010101110111}$ & $6\cdot 10^{-8}$ & $5\cdot 10^{-11}$ & $\Do_{8}$ & $2\cdot 10^{-3}$ & $7\cdot 10^{-10}$\\
+$\mathtt{01010111}$ & $2\cdot 10^{-8}$ & $3\cdot 10^{-11}$ & $\mathtt{010101111111}$ & $2\cdot 10^{-7}$ & $7\cdot 10^{-11}$ & $\Do_{9}$ & $2\cdot 10^{-3}$ & $1\cdot 10^{-8}$\\
+$\mathtt{01011111}$ & $4\cdot 10^{-7}$ & $2\cdot 10^{-10}$ & $\mathtt{010111011111}$ & $6\cdot 10^{-8}$ & $2\cdot 10^{-10}$ & $\Do_{10}^\dagger$ & $3\cdot 10^{-3}$ & $1\cdot 10^{-9}$\\
+$\mathtt{01111111}$ & $6\cdot 10^{-8}$ & $4\cdot 10^{-11}$ & $\mathtt{010111110111}$ & $5\cdot 10^{-7}$ & $2\cdot 10^{-10}$ & $\Do_{11}$ & $6\cdot 10^{-3}$ & $4\cdot 10^{-10}$\\
+$\mathtt{010111111}$ & $2\cdot 10^{-5}$ & $6\cdot 10^{-10}$ & $\mathtt{010111111111}$ & $2\cdot 10^{-5}$ & $4\cdot 10^{-10}$ & $\Do_{12}$ & $4\cdot 10^{-2}$ & $2\cdot 10^{-8}$\\
+$\mathtt{011111111}$ & $2\cdot 10^{-7}$ & $7\cdot 10^{-11}$ & $\mathtt{011101111111}$ & $2\cdot 10^{-7}$ & $6\cdot 10^{-11}$ & $\Do_{13}^\dagger$ & $9\cdot 10^{-3}$ & $2\cdot 10^{-8}$\\
+$\mathtt{0101010111}$ & $3\cdot 10^{-8}$ & $5\cdot 10^{-11}$ & $\mathtt{011111111111}$ & $7\cdot 10^{-7}$ & $6\cdot 10^{-11}$ & $\Do_{14}^\dagger$ & $1\cdot 10^{-2}$ & $3\cdot 10^{-9}$\\
+$\mathtt{0101011111}$ & $4\cdot 10^{-8}$ & $5\cdot 10^{-11}$ & $\mathtt{0101111111011111}$ & $2\cdot 10^{-6}$ & $6\cdot 10^{-11}$ & $\Do_{15}$ & $2\cdot 10^{-2}$ & $2\cdot 10^{-9}$\\
+$\mathtt{0101110111}$ & $2\cdot 10^{-8}$ & $7\cdot 10^{-11}$ & $\Do_{0}$ & $2\cdot 10^{-11}$ & $4\cdot 10^{-13}$ & $\Do_{16}$ & $3\cdot 10^{-2}$ & $8\cdot 10^{-10}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Sizes of the proofs in four settings: truncation order $m$, number of pieces $P$ and number of
+unknowns $N$; $M$ is the number of segments. The dash for the last spiral orbit means that the setting was not run: it would
+need about $15000$ unknowns and more memory than our machine has.}\label{tab:compare-a}
+\footnotesize\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}l c c c c c c c c c c c@{}}
+\toprule
+ & & \multicolumn{3}{c}{pieces, scaled} & \multicolumn{2}{c}{one series, scaled} &
+\multicolumn{2}{c}{one series, unscaled} & \multicolumn{3}{c}{pieces, unscaled}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-12}
+orbit & $M$ & $m$ & $P$ & $N$ & $m$ & $N$ & $m$ & $N$ & $m$ & $P$ & $N$\\
+\midrule
+$\Gamma_{1}$ & 2 & 24 & 3 & 148 & 24 & 100 & 24 & 100 & 32 & 3 & 196 \\
+$\Gamma_{2}$ & 2 & 24 & 5 & 244 & 32 & 132 & 32 & 132 & 32 & 4 & 260 \\
+$\Gamma_{3}$ & 2 & 24 & 6 & 292 & 64 & 260 & 64 & 260 & 28 & 5 & 284 \\
+$\mathtt{1}$ & 2 & 32 & 2 & 198 & 24 & 150 & 48 & 294 & 16 & 20 & 966 \\
+$\mathtt{01}$ & 4 & 32 & 4 & 396 & 24 & 300 & 48 & 588 & 16 & 38 & 1836 \\
+$\mathtt{0111}$ & 8 & 32 & 8 & 792 & 24 & 600 & 48 & 1176 & 16 & 77 & 3720 \\
+$\mathtt{01010111}$ & 16 & 32 & 16 & 1584 & 24 & 1200 & 48 & 2352 & 16 & 155 & 7488 \\
+$\mathtt{0101111111011111}$ & 32 & 32 & 34 & 3360 & 24 & 2400 & 48 & 4704 & -- & -- & -- \\
+$\Do_{1}$ & 2 & 32 & 2 & 198 & 24 & 150 & 24 & 150 & 20 & 6 & 366 \\
+$\Do_{3}$ & 6 & 32 & 7 & 690 & 24 & 450 & 24 & 450 & 20 & 19 & 1158 \\
+$\Do_{7}$ & 16 & 24 & 28 & 2064 & 24 & 1200 & 32 & 1584 & 28 & 41 & 3492 \\
+$\Do_{16}$ & 24 & 32 & 35 & 3432 & 48 & 3528 & 48 & 3528 & 20 & 99 & 6012 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{The proofs of Table~\ref{tab:compare-a}: bound $Z_1$, radius $r_{\min}$ and wall clock time $t$ in
+seconds, Newton's method included.}\label{tab:compare-b}
+\footnotesize\setlength{\tabcolsep}{11pt}
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+ & \multicolumn{3}{c}{pieces, scaled} & \multicolumn{3}{c}{one series, scaled}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+orbit & $Z_1$ & $r_{\min}$ & $t$ & $Z_1$ & $r_{\min}$ & $t$\\
+\midrule
+$\Gamma_{1}$ & 0.23 & $9\cdot 10^{-15}$ & 0.1 & 0.47 & $2\cdot 10^{-13}$ & 0.1 \\
+$\Gamma_{2}$ & 0.21 & $5\cdot 10^{-14}$ & 0.3 & 0.32 & $5\cdot 10^{-13}$ & 0.2 \\
+$\Gamma_{3}$ & 0.21 & $4\cdot 10^{-13}$ & 0.4 & 0.15 & $7\cdot 10^{-13}$ & 0.3 \\
+$\mathtt{1}$ & 0.22 & $5\cdot 10^{-16}$ & 0.2 & 0.29 & $1\cdot 10^{-15}$ & 0.1 \\
+$\mathtt{01}$ & 0.23 & $7\cdot 10^{-16}$ & 0.3 & 0.31 & $2\cdot 10^{-15}$ & 0.2 \\
+$\mathtt{0111}$ & 0.24 & $7\cdot 10^{-16}$ & 1.3 & 0.32 & $3\cdot 10^{-15}$ & 0.7 \\
+$\mathtt{01010111}$ & 0.24 & $7\cdot 10^{-16}$ & 6.4 & 0.32 & $3\cdot 10^{-15}$ & 2.8 \\
+$\mathtt{0101111111011111}$ & 0.23 & $6\cdot 10^{-16}$ & 22 & 0.33 & $4\cdot 10^{-15}$ & 9.8 \\
+$\Do_{1}$ & 0.19 & $5\cdot 10^{-16}$ & 0.1 & 0.25 & $2\cdot 10^{-15}$ & 0.1 \\
+$\Do_{3}$ & 0.21 & $5\cdot 10^{-16}$ & 0.9 & 0.32 & $2\cdot 10^{-14}$ & 0.4 \\
+$\Do_{7}$ & 0.19 & $6\cdot 10^{-16}$ & 8.8 & 0.38 & $3\cdot 10^{-13}$ & 5.9 \\
+$\Do_{16}$ & 0.22 & $9\cdot 10^{-16}$ & 27 & 0.38 & $8\cdot 10^{-15}$ & 28 \\
+\midrule
+\addlinespace[8pt]
+ & \multicolumn{3}{c}{one series, unscaled} & \multicolumn{3}{c}{pieces, unscaled}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+orbit & $Z_1$ & $r_{\min}$ & $t$ & $Z_1$ & $r_{\min}$ & $t$\\
+\midrule
+$\Gamma_{1}$ & 0.55 & $5\cdot 10^{-14}$ & 0.1 & 0.21 & $8\cdot 10^{-15}$ & 0.1 \\
+$\Gamma_{2}$ & 0.67 & $9\cdot 10^{-13}$ & 0.2 & 0.22 & $5\cdot 10^{-14}$ & 0.3 \\
+$\Gamma_{3}$ & 0.38 & $3\cdot 10^{-13}$ & 0.3 & 0.21 & $2\cdot 10^{-13}$ & 0.2 \\
+$\mathtt{1}$ & 0.86 & $8\cdot 10^{-15}$ & 0.3 & 0.24 & $1\cdot 10^{-15}$ & 1.6 \\
+$\mathtt{01}$ & 0.93 & $3\cdot 10^{-14}$ & 0.7 & 0.26 & $7\cdot 10^{-16}$ & 5.5 \\
+$\mathtt{0111}$ & 0.96 & $6\cdot 10^{-14}$ & 3.9 & 0.28 & $2\cdot 10^{-15}$ & 29 \\
+$\mathtt{01010111}$ & 0.96 & $5\cdot 10^{-14}$ & 12 & 0.30 & $2\cdot 10^{-15}$ & 146 \\
+$\mathtt{0101111111011111}$ & 0.98 & $2\cdot 10^{-13}$ & 51 & -- & -- & -- \\
+$\Do_{1}$ & 0.59 & $3\cdot 10^{-15}$ & 0.1 & 0.23 & $4\cdot 10^{-16}$ & 0.4 \\
+$\Do_{3}$ & 0.74 & $6\cdot 10^{-14}$ & 0.4 & 0.23 & $4\cdot 10^{-16}$ & 2.2 \\
+$\Do_{7}$ & 0.67 & $2\cdot 10^{-15}$ & 11 & 0.24 & $4\cdot 10^{-16}$ & 36 \\
+$\Do_{16}$ & 0.89 & $4\cdot 10^{-14}$ & 28 & 0.24 & $5\cdot 10^{-16}$ & 110 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{The second proof for the orbits of Chua's circuit: number of orbits, numbers of orbits proved with $128$, $192$ and $256$ bits, largest radius $r$, largest number of boxes on
+an arc, and total computing times in seconds of the second proof and of the proof with Chebyshev series.}\label{tab:closed}
+\small\setlength{\tabcolsep}{14pt}
+\begin{tabular}{@{}l c c@{}}
+\toprule
+ & spiral regime & double scroll regime\\
+\midrule
+orbits & $28$ & $17$\\
+proved with $128$ bits & $17$ & $12$\\
+proved with $192$ bits & $11$ & $5$\\
+proved with $256$ bits & $0$ & $0$\\
+\addlinespace
+largest radius $r$ & $5.5\cdot 10^{-19}$ & $1.9\cdot 10^{-19}$\\
+largest number of boxes & $32$ & $128$\\
+\addlinespace
+time of the second proof & $1.8$ & $0.8$\\
+time with Chebyshev series & $104$ & $176$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Averages over the periodic orbits in the spiral regime: number of orbits with $k$ returns, number of points of $\mathrm{Fix}_k$, the sum $\Xi_k$, the weighted average $\lambda^{(k)}$, and the average of
+$k^{-1}\log\abs{\Lambda}$ with equal weights divided by the mean return time.}\label{tab:sums}
+\small\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}r r r c c c@{}}
+\toprule
+$k$ & orbits & points & $\Xi_k$ & $\lambda^{(k)}$ & equal weights\\
+\midrule
+$1$ & $1$ & $1$ & $0.574$ & $0.0839$ & $0.0846$\\
+$2$ & $1$ & $3$ & $1.235$ & $0.0668$ & $0.0684$\\
+$3$ & $0$ & $1$ & $0.189$ & $0.0839$ & $0.0846$\\
+$4$ & $1$ & $7$ & $1.375$ & $0.0613$ & $0.0628$\\
+$5$ & $0$ & $1$ & $0.062$ & $0.0839$ & $0.0846$\\
+$6$ & $2$ & $15$ & $1.433$ & $0.0591$ & $0.0602$\\
+$7$ & $0$ & $1$ & $0.020$ & $0.0839$ & $0.0846$\\
+$8$ & $3$ & $31$ & $1.375$ & $0.0590$ & $0.0596$\\
+$9$ & $2$ & $19$ & $1.090$ & $0.0476$ & $0.0495$\\
+$10$ & $6$ & $63$ & $1.260$ & $0.0594$ & $0.0598$\\
+$11$ & $2$ & $23$ & $0.306$ & $0.0592$ & $0.0603$\\
+$12$ & $9$ & $127$ & $1.147$ & $0.0595$ & $0.0599$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Chua's circuit \eqref{eq:chua-circuit} in the spiral regime: data of the proofs, in the notation of Table~\ref{tab:F-proof}, with the largest number $L$ of boxes on
+a segment.}\label{tab:S-proof}
+\footnotesize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l c c c c c c c c c@{}}
+\toprule
+word & $m$ & $N$ & $Y$ & $Z_0$ & $Z_1$ & $Z_2$ & $r_{\min}$ & $r_{\max}$ & $L$\\
+\midrule
+$\mathtt{1}$ & $24$ & $150$ & $6.8\cdot 10^{-16}$ & $6.9\cdot 10^{-14}$ & $0.289$ & $1.7\cdot 10^{2}$ & $9.7\cdot 10^{-16}$ & $4.3\cdot 10^{-3}$ & $8$\\
+\addlinespace
+$\mathtt{01}$ & $24$ & $300$ & $1.3\cdot 10^{-15}$ & $2.6\cdot 10^{-13}$ & $0.313$ & $8.3\cdot 10^{2}$ & $1.9\cdot 10^{-15}$ & $8.2\cdot 10^{-4}$ & $8$\\
+\addlinespace
+$\mathtt{0111}$ & $24$ & $600$ & $1.8\cdot 10^{-15}$ & $9.4\cdot 10^{-13}$ & $0.324$ & $1.4\cdot 10^{3}$ & $2.7\cdot 10^{-15}$ & $4.9\cdot 10^{-4}$ & $8$\\
+\addlinespace
+$\mathtt{010111}$ & $24$ & $900$ & $1.8\cdot 10^{-15}$ & $1.5\cdot 10^{-12}$ & $0.327$ & $2.7\cdot 10^{3}$ & $2.7\cdot 10^{-15}$ & $2.5\cdot 10^{-4}$ & $8$\\
+$\mathtt{011111}$ & $24$ & $900$ & $2.2\cdot 10^{-15}$ & $1.2\cdot 10^{-12}$ & $0.330$ & $2.1\cdot 10^{3}$ & $3.2\cdot 10^{-15}$ & $3.2\cdot 10^{-4}$ & $8$\\
+\addlinespace
+$\mathtt{01010111}$ & $24$ & $1200$ & $1.9\cdot 10^{-15}$ & $1.7\cdot 10^{-12}$ & $0.325$ & $2.3\cdot 10^{3}$ & $2.8\cdot 10^{-15}$ & $2.9\cdot 10^{-4}$ & $8$\\
+$\mathtt{01011111}$ & $24$ & $1200$ & $2.1\cdot 10^{-15}$ & $2.3\cdot 10^{-12}$ & $0.332$ & $3.7\cdot 10^{3}$ & $3.2\cdot 10^{-15}$ & $1.8\cdot 10^{-4}$ & $8$\\
+$\mathtt{01111111}$ & $24$ & $1200$ & $2.5\cdot 10^{-15}$ & $2.5\cdot 10^{-12}$ & $0.332$ & $3.1\cdot 10^{3}$ & $3.7\cdot 10^{-15}$ & $2.1\cdot 10^{-4}$ & $8$\\
+\addlinespace
+$\mathtt{010111111}$ & $24$ & $1350$ & $2.6\cdot 10^{-15}$ & $3.5\cdot 10^{-12}$ & $0.335$ & $8.0\cdot 10^{3}$ & $3.9\cdot 10^{-15}$ & $8.3\cdot 10^{-5}$ & $16$\\
+$\mathtt{011111111}$ & $24$ & $1350$ & $2.7\cdot 10^{-15}$ & $5.7\cdot 10^{-12}$ & $0.335$ & $7.5\cdot 10^{3}$ & $4.0\cdot 10^{-15}$ & $8.8\cdot 10^{-5}$ & $16$\\
+\addlinespace
+$\mathtt{0101010111}$ & $24$ & $1500$ & $2.0\cdot 10^{-15}$ & $1.6\cdot 10^{-12}$ & $0.326$ & $2.5\cdot 10^{3}$ & $2.9\cdot 10^{-15}$ & $2.6\cdot 10^{-4}$ & $8$\\
+$\mathtt{0101011111}$ & $24$ & $1500$ & $2.1\cdot 10^{-15}$ & $2.6\cdot 10^{-12}$ & $0.331$ & $3.2\cdot 10^{3}$ & $3.1\cdot 10^{-15}$ & $2.1\cdot 10^{-4}$ & $8$\\
+$\mathtt{0101110111}$ & $24$ & $1500$ & $1.9\cdot 10^{-15}$ & $1.8\cdot 10^{-12}$ & $0.327$ & $2.3\cdot 10^{3}$ & $2.8\cdot 10^{-15}$ & $2.9\cdot 10^{-4}$ & $8$\\
+$\mathtt{0101111111}$ & $24$ & $1500$ & $2.7\cdot 10^{-15}$ & $2.0\cdot 10^{-12}$ & $0.333$ & $4.4\cdot 10^{3}$ & $4.1\cdot 10^{-15}$ & $1.5\cdot 10^{-4}$ & $8$\\
+$\mathtt{0111011111}$ & $24$ & $1500$ & $2.1\cdot 10^{-15}$ & $1.7\cdot 10^{-12}$ & $0.330$ & $2.7\cdot 10^{3}$ & $3.2\cdot 10^{-15}$ & $2.4\cdot 10^{-4}$ & $8$\\
+$\mathtt{0111111111}$ & $24$ & $1500$ & $2.6\cdot 10^{-15}$ & $2.8\cdot 10^{-12}$ & $0.333$ & $3.9\cdot 10^{3}$ & $3.9\cdot 10^{-15}$ & $1.6\cdot 10^{-4}$ & $8$\\
+\addlinespace
+$\mathtt{01011111111}$ & $24$ & $1650$ & $2.7\cdot 10^{-15}$ & $2.1\cdot 10^{-12}$ & $0.334$ & $5.7\cdot 10^{3}$ & $4.0\cdot 10^{-15}$ & $1.1\cdot 10^{-4}$ & $16$\\
+$\mathtt{01111111111}$ & $24$ & $1650$ & $2.4\cdot 10^{-15}$ & $4.0\cdot 10^{-12}$ & $0.334$ & $5.2\cdot 10^{3}$ & $3.6\cdot 10^{-15}$ & $1.2\cdot 10^{-4}$ & $16$\\
+\addlinespace
+$\mathtt{010101010111}$ & $24$ & $1800$ & $1.8\cdot 10^{-15}$ & $2.0\cdot 10^{-12}$ & $0.326$ & $2.5\cdot 10^{3}$ & $2.6\cdot 10^{-15}$ & $2.7\cdot 10^{-4}$ & $8$\\
+$\mathtt{010101011111}$ & $24$ & $1800$ & $2.1\cdot 10^{-15}$ & $2.6\cdot 10^{-12}$ & $0.331$ & $3.4\cdot 10^{3}$ & $3.1\cdot 10^{-15}$ & $1.9\cdot 10^{-4}$ & $8$\\
+$\mathtt{010101110111}$ & $24$ & $1800$ & $2.0\cdot 10^{-15}$ & $2.1\cdot 10^{-12}$ & $0.325$ & $2.4\cdot 10^{3}$ & $2.9\cdot 10^{-15}$ & $2.8\cdot 10^{-4}$ & $8$\\
+$\mathtt{010101111111}$ & $24$ & $1800$ & $2.4\cdot 10^{-15}$ & $1.7\cdot 10^{-12}$ & $0.333$ & $4.1\cdot 10^{3}$ & $3.6\cdot 10^{-15}$ & $1.6\cdot 10^{-4}$ & $8$\\
+$\mathtt{010111011111}$ & $24$ & $1800$ & $2.3\cdot 10^{-15}$ & $2.1\cdot 10^{-12}$ & $0.331$ & $2.9\cdot 10^{3}$ & $3.5\cdot 10^{-15}$ & $2.3\cdot 10^{-4}$ & $8$\\
+$\mathtt{010111110111}$ & $24$ & $1800$ & $2.2\cdot 10^{-15}$ & $2.0\cdot 10^{-12}$ & $0.330$ & $3.1\cdot 10^{3}$ & $3.3\cdot 10^{-15}$ & $2.1\cdot 10^{-4}$ & $8$\\
+$\mathtt{010111111111}$ & $24$ & $1800$ & $2.6\cdot 10^{-15}$ & $2.5\cdot 10^{-12}$ & $0.334$ & $4.9\cdot 10^{3}$ & $3.9\cdot 10^{-15}$ & $1.3\cdot 10^{-4}$ & $8$\\
+$\mathtt{011101111111}$ & $24$ & $1800$ & $2.3\cdot 10^{-15}$ & $2.2\cdot 10^{-12}$ & $0.333$ & $3.6\cdot 10^{3}$ & $3.4\cdot 10^{-15}$ & $1.8\cdot 10^{-4}$ & $8$\\
+$\mathtt{011111111111}$ & $24$ & $1800$ & $2.7\cdot 10^{-15}$ & $2.9\cdot 10^{-12}$ & $0.334$ & $4.4\cdot 10^{3}$ & $4.0\cdot 10^{-15}$ & $1.5\cdot 10^{-4}$ & $8$\\
+\addlinespace
+$\mathtt{0101111111011111}$ & $24$ & $2400$ & $2.5\cdot 10^{-15}$ & $2.6\cdot 10^{-12}$ & $0.332$ & $4.0\cdot 10^{3}$ & $3.7\cdot 10^{-15}$ & $1.6\cdot 10^{-4}$ & $8$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\caption{Chua's circuit \eqref{eq:chua-dimless} in the double scroll regime: data of the proofs, in the notation of Table~\ref{tab:F-proof}, with the largest number
+$L$ of boxes on a segment.}\label{tab:D-proof}
+\footnotesize\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l c c c c c c c c c@{}}
+\toprule
+orbit & $m$ & $N$ & $Y$ & $Z_0$ & $Z_1$ & $Z_2$ & $r_{\min}$ & $r_{\max}$ & $L$\\
+\midrule
+$\Do_{0}$ & $24$ & $300$ & $5.3\cdot 10^{-16}$ & $2.3\cdot 10^{-13}$ & $0.187$ & $1.2\cdot 10^{3}$ & $6.6\cdot 10^{-16}$ & $7.1\cdot 10^{-4}$ & $8$\\
+$\Do_{1}$ & $24$ & $150$ & $9.9\cdot 10^{-16}$ & $6.5\cdot 10^{-14}$ & $0.255$ & $3.9\cdot 10^{2}$ & $1.4\cdot 10^{-15}$ & $1.9\cdot 10^{-3}$ & $8$\\
+$\Do_{2}$ & $48$ & $588$ & $2.6\cdot 10^{-15}$ & $1.1\cdot 10^{-12}$ & $0.338$ & $5.5\cdot 10^{3}$ & $4.0\cdot 10^{-15}$ & $1.1\cdot 10^{-4}$ & $32$\\
+$\Do_{3}$ & $24$ & $450$ & $1.3\cdot 10^{-14}$ & $1.1\cdot 10^{-12}$ & $0.323$ & $3.6\cdot 10^{3}$ & $2.0\cdot 10^{-14}$ & $1.9\cdot 10^{-4}$ & $16$\\
+$\Do_{4}$ & $48$ & $882$ & $2.3\cdot 10^{-15}$ & $2.6\cdot 10^{-12}$ & $0.349$ & $1.6\cdot 10^{4}$ & $3.5\cdot 10^{-15}$ & $4.2\cdot 10^{-5}$ & $64$\\
+$\Do_{5}$ & $24$ & $600$ & $1.6\cdot 10^{-14}$ & $8.2\cdot 10^{-12}$ & $0.347$ & $1.9\cdot 10^{4}$ & $2.4\cdot 10^{-14}$ & $3.4\cdot 10^{-5}$ & $8$\\
+$\Do_{6}$ & $24$ & $600$ & $1.0\cdot 10^{-13}$ & $8.0\cdot 10^{-12}$ & $0.377$ & $2.1\cdot 10^{4}$ & $1.7\cdot 10^{-13}$ & $2.9\cdot 10^{-5}$ & $8$\\
+$\Do_{7}$ & $24$ & $1200$ & $1.3\cdot 10^{-13}$ & $2.1\cdot 10^{-11}$ & $0.380$ & $2.4\cdot 10^{4}$ & $2.1\cdot 10^{-13}$ & $2.6\cdot 10^{-5}$ & $8$\\
+$\Do_{8}$ & $48$ & $2352$ & $3.3\cdot 10^{-15}$ & $1.1\cdot 10^{-10}$ & $0.395$ & $2.6\cdot 10^{5}$ & $5.5\cdot 10^{-15}$ & $2.3\cdot 10^{-6}$ & $64$\\
+$\Do_{9}$ & $48$ & $2352$ & $2.2\cdot 10^{-14}$ & $2.4\cdot 10^{-10}$ & $0.545$ & $1.3\cdot 10^{5}$ & $4.7\cdot 10^{-14}$ & $3.6\cdot 10^{-6}$ & $128$\\
+$\Do_{10}$ & $48$ & $2646$ & $3.2\cdot 10^{-14}$ & $7.2\cdot 10^{-11}$ & $0.556$ & $1.6\cdot 10^{5}$ & $7.1\cdot 10^{-14}$ & $2.7\cdot 10^{-6}$ & $64$\\
+$\Do_{11}$ & $32$ & $1980$ & $7.6\cdot 10^{-16}$ & $3.1\cdot 10^{-11}$ & $0.351$ & $9.3\cdot 10^{4}$ & $1.2\cdot 10^{-15}$ & $6.9\cdot 10^{-6}$ & $32$\\
+$\Do_{12}$ & $24$ & $1650$ & $3.1\cdot 10^{-13}$ & $1.2\cdot 10^{-12}$ & $0.355$ & $3.6\cdot 10^{3}$ & $4.8\cdot 10^{-13}$ & $1.8\cdot 10^{-4}$ & $16$\\
+$\Do_{13}$ & $48$ & $3234$ & $2.2\cdot 10^{-14}$ & $2.0\cdot 10^{-10}$ & $0.548$ & $1.3\cdot 10^{5}$ & $4.9\cdot 10^{-14}$ & $3.5\cdot 10^{-6}$ & $128$\\
+$\Do_{14}$ & $48$ & $3528$ & $4.2\cdot 10^{-15}$ & $4.4\cdot 10^{-11}$ & $0.356$ & $9.0\cdot 10^{4}$ & $6.5\cdot 10^{-15}$ & $7.1\cdot 10^{-6}$ & $32$\\
+$\Do_{15}$ & $48$ & $3528$ & $5.1\cdot 10^{-15}$ & $7.0\cdot 10^{-11}$ & $0.385$ & $6.8\cdot 10^{4}$ & $8.3\cdot 10^{-15}$ & $9.0\cdot 10^{-6}$ & $128$\\
+$\Do_{16}$ & $48$ & $3528$ & $4.5\cdot 10^{-15}$ & $4.4\cdot 10^{-11}$ & $0.385$ & $6.4\cdot 10^{4}$ & $7.3\cdot 10^{-15}$ & $9.5\cdot 10^{-6}$ & $128$\\
+\bottomrule
+\end{tabular}
+\end{table}
