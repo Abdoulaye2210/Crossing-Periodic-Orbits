@@ -1,0 +1,30 @@
+{
+ "G0": {
+  "distance": 2.5810342632029315e-11,
+  "error_of_theorem_1": 5.866432468243356e-13,
+  "radius_of_uniqueness": 6.906308614881064e-06,
+  "same": true,
+  "agrees_with_stored_interval": true
+ },
+ "G1": {
+  "distance": 1.4735805759139141e-10,
+  "error_of_theorem_1": 1.009411715856225e-13,
+  "radius_of_uniqueness": 1.3186511412526497e-05,
+  "same": true,
+  "agrees_with_stored_interval": true
+ },
+ "G2": {
+  "distance": 8.595915158599322e-10,
+  "error_of_theorem_1": 4.45033730059848e-13,
+  "radius_of_uniqueness": 3.6344468298663665e-05,
+  "same": true,
+  "agrees_with_stored_interval": true
+ },
+ "G3": {
+  "distance": 9.60239081157105e-10,
+  "error_of_theorem_1": 6.608267848386703e-13,
+  "radius_of_uniqueness": 2.288970311638405e-05,
+  "same": true,
+  "agrees_with_stored_interval": true
+ }
+}

@@ -1,0 +1,281 @@
+{
+ "S1": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S01": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S0111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S010111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S011111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S01010111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S01011111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S01111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S010111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S011111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S0101010111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S0101011111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S0101110111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S0101111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S0111011111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S0111111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S01011111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S01111111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S010101010111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S010101011111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S010101110111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S010101111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S010111011111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S010111110111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S010111111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S011101111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S011111111111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "S0101111111011111": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D0": {
+  "status": "symmetric",
+  "info": {
+   "shift": 2,
+   "distance": 5.6091551091050295e-39
+  }
+ },
+ "D1": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D2": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D3": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D4": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D5": {
+  "status": "symmetric",
+  "info": {
+   "shift": 4,
+   "distance": 1.4050830912172655e-38
+  }
+ },
+ "D6": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "4": 0.11142165889903488
+  }
+ },
+ "D7": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "4": 0.12086455060938633,
+   "12": 0.12086455060938633
+  }
+ },
+ "D8": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D9": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "8": 0.39448405827498023
+  }
+ },
+ "D10": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D11": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D12": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D13": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D14": {
+  "status": "not symmetric (itinerary)",
+  "info": {}
+ },
+ "D15": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "4": 0.5035791355215897,
+   "12": 0.4599912234225295,
+   "20": 0.5035791355215897
+  }
+ },
+ "D16": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "4": 0.4838577819493671,
+   "12": 0.4406496658010245,
+   "20": 0.4838577819493671
+  }
+ },
+ "LR": {
+  "status": "symmetric",
+  "info": {
+   "shift": 1,
+   "distance": 6.018531076210112e-36
+  }
+ },
+ "LLR": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "1": 4.488878968518662
+  }
+ },
+ "LLLR": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "1": 7.026500365519674
+  }
+ },
+ "LLRR": {
+  "status": "symmetric",
+  "info": {
+   "shift": 1,
+   "distance": 9.603788846218089e-36
+  }
+ },
+ "LLLLR": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "1": 8.876034701930605
+  }
+ },
+ "LLLRR": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "1": 1.9052935650355354
+  }
+ },
+ "LLRLR": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "1": 4.107120568960226,
+   "3": 4.107120568960226
+  }
+ },
+ "LLLLLR": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "1": 10.366701161799133
+  }
+ },
+ "LLLLRR": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "1": 3.083782764151896
+  }
+ },
+ "LLLRLR": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "1": 6.616577878452931,
+   "3": 6.616577878452931
+  }
+ },
+ "LLLRRR": {
+  "status": "symmetric",
+  "info": {
+   "shift": 1,
+   "distance": 2.2804590405952378e-35
+  }
+ },
+ "LLRLRR": {
+  "status": "not symmetric (switching points)",
+  "info": {
+   "1": 3.1281518485502127,
+   "3": 3.1281518485502127
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "name": "D14",
+ "r_min": 6.470615946596727e-15,
+ "r_max": 7.125380033888844e-06,
+ "symmetry": "not_symmetric_itinerary",
+ "shift": null,
+ "mirror_distance": null,
+ "K_rad_max": 3.65348628257846e-08,
+ "det_liouville": [
+  2.6950338182477056e-30,
+  4.4752654623953545e-42
+ ],
+ "det_liouville_str": "[2.69503381825e-30 +/- 6.77e-42]",
+ "trace": [
+  -259191.3359375,
+  121838.92932128908
+ ],
+ "det_from_K": [
+  335.2560727596283,
+  170731800832.00003
+ ],
+ "det_consistent": true,
+ "time": 41.30234909057617
+}
