@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Please cite the paper listed under preferred-citation."
+type: software
+title: "Crossing periodic orbits of piecewise-smooth systems: programs and data"
+abstract: "Programs and stored data for the computer-assisted proofs of 61 periodic orbits of a Filippov system, of Chua's circuit and of the Lorenz system with a relay."
+authors:
+  - family-names: Thiam
+    given-names: Abdoulaye
+    affiliation: "School of Mathematics and Natural Sciences, Allen University, Columbia, SC 29204, USA"
+repository-code: "https://github.com/Abdoulaye2210/Crossing-Periodic-Orbits"
+license: MIT
+version: 1.0.0
+keywords:
+  - "computer-assisted proofs"
+  - "interval arithmetic"
+  - "periodic orbits"
+  - "piecewise-smooth systems"
+  - "Filippov systems"
+  - "Chua's circuit"
+  - "Lorenz system"
+  - "Floquet multipliers"
+  - "Chebyshev series"
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Computer-assisted proofs with certified itineraries and Floquet multipliers for crossing periodic orbits of piecewise-smooth systems"
+  authors:
+    - family-names: Thiam
+      given-names: Abdoulaye
+  year: 2026
+  notes: "Preprint"
