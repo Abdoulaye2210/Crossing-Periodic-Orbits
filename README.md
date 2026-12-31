@@ -16,9 +16,10 @@ The programs and data of the companion paper
 
 are in the repository [Periodic-Orbits-Recurrent-Networks](https://github.com/Abdoulaye2210/Periodic-Orbits-Recurrent-Networks).
 
-![Six of the proved periodic orbits of Chua's circuit](docs/orbits.png)
+<p align="center"><img src="docs/orbits.png" width="680" alt="Six of the proved periodic orbits of Chua's circuit"></p>
 
-*Six of the seventeen proved periodic orbits of Chua's circuit in the double scroll regime (Figure 8 of the paper).*
+*Six of the seventeen proved periodic orbits of Chua's circuit in the double scroll regime, those of Figure 8 of the paper, over a simulated
+trajectory. The program `docs/orbits.py` draws this picture from the files in `results/`.*
 
 ## What is proved
 
