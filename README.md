@@ -5,14 +5,14 @@ Abdoulaye Thiam, School of Mathematics and Natural Sciences, Allen University, C
 This repository belongs to the paper
 
 > A. Thiam, *Computer-assisted proofs with certified itineraries and Floquet multipliers for crossing periodic orbits of
-> piecewise-smooth systems*, preprint, 2026.
+> piecewise-smooth systems*, preprint, 2027.
 
 It contains everything needed to check the computer-assisted proofs of the paper again, with one command.
 
 The programs and data of the companion paper
 
 > A. Thiam, *Computer-assisted proofs and search with linear and learned return maps for unstable periodic orbits of
-> chaotic recurrent networks*, preprint, 2026
+> chaotic recurrent networks*, preprint, 2027
 
 are in the repository [Periodic-Orbits-Recurrent-Networks](https://github.com/Abdoulaye2210/Periodic-Orbits-Recurrent-Networks).
 
@@ -33,9 +33,11 @@ trajectory. The program `docs/orbits.py` draws this picture from the files in `r
 
 ## Contents
 
-1. `tables/` the tables of the paper as files: `tab_*.tex` and `numbers.tex` are written by `make_tables.py`, and `printed_tables.tex`
+1. `figures/` the ten figures of the paper as PDF and PNG files. [This page](figures/README.md) shows all of them.
+2. `tables/` the tables of the paper. [This page](tables/README.md) shows all of them, and `tables/csv/` contains each of them as a CSV file.
+   The LaTeX files `tab_*.tex` and `numbers.tex` are written by `make_tables.py`, and `printed_tables.tex`
    contains the tables as they are printed in the paper (a few of them in another arrangement, with the same numbers).
-2. `code/pws/` the library.
+3. `code/pws/` the library.
    1. `systems.py` the systems in exact rational arithmetic (Filippov system, Chua's circuit in the spiral and in the
       double scroll regime, Lorenz system with a relay) and the diagonal scaling.
    2. `core.py` the map F of Section 3, its derivative and Newton's method; open chains of Section 3.4.
@@ -47,7 +49,7 @@ trajectory. The program `docs/orbits.py` draws this picture from the files in `r
    7. `pipeline.py` one orbit from start to end.
    8. `pwlflow.py` a fast floating point flow of the Chua systems, used only for the search.
    9. `identify.py` decides in exact rational arithmetic whether two certificates prove the same orbit (Lemma 8.3).
-3. `code/scripts/`
+4. `code/scripts/`
    1. `orbit_list.py`, `run_all.py` the orbits of the paper; proofs, written to `results/NAME.json`.
    2. `sliding.py` the sliding orbit of Theorem 1.1.
    3. `continuation.py` the four branches of Theorem 1.2 (output `verified_extra/branch_*.json`). With the argument `same`
@@ -76,11 +78,11 @@ trajectory. The program `docs/orbits.py` draws this picture from the files in `r
        legends, and that the arrow of every text on a figure ends at the object that the text names (`read_figures.py`).
    17. `test_statements.py` compares the formulas and lemmas of the paper on examples with second computations that do not use them
        (about half a minute); not part of the proofs.
-4. `code/sim/` a simulator with the exact flow of piecewise-linear systems, used for the Lyapunov exponents.
-5. `results/` one file per orbit: system, scaling, itinerary, numbers of pieces, truncation order, the numerical
+5. `code/sim/` a simulator with the exact flow of piecewise-linear systems, used for the Lyapunov exponents.
+6. `results/` one file per orbit: system, scaling, itinerary, numbers of pieces, truncation order, the numerical
    solution in hexadecimal floating point notation, and the bounds. `results_pieces/` the certificates with several
    pieces per segment for D10, D13 and D14 (Section 8.7).
-6. `verified/`, `verified_extra/`, `compare/` output of the programs above; `data/` numerical data.
+7. `verified/`, `verified_extra/`, `compare/` output of the programs above; `data/` numerical data.
 
 In the programs the orbits are named F1, F2, F3 (crossing orbits of the Filippov system), G0 (its sliding orbit), S followed by the word
 (Chua's circuit, spiral regime), D0 to D16 (double scroll regime), and by their words alone, such as LLR (Lorenz system with a relay).
@@ -152,12 +154,12 @@ enclosure of the period and the multipliers.
 Please cite the paper:
 
 ```bibtex
-@unpublished{Thiam2026CrossingOrbits,
+@unpublished{Thiam2027CrossingOrbits,
   author = {Thiam, Abdoulaye},
   title  = {Computer-assisted proofs with certified itineraries and {F}loquet multipliers
             for crossing periodic orbits of piecewise-smooth systems},
   note   = {Preprint},
-  year   = {2026}
+  year   = {2027}
 }
 ```
 
