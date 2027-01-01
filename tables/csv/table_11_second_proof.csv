@@ -1,0 +1,9 @@
+,spiral regime,double scroll regime
+orbits,28,17
+proved with 128 bits,17,12
+proved with 192 bits,11,5
+proved with 256 bits,0,0
+largest radius r,5.5e-19,1.9e-19
+largest number of boxes,32,128
+time of the second proof,1.8,0.8
+time with Chebyshev series,104,176

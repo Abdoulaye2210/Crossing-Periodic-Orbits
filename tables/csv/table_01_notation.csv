@@ -1,0 +1,16 @@
+symbol,meaning
+"H(kappa,s), Sigma",hyperplane {u_kappa=s}; switching set
+"R_sigma, I_sigma, g^sigma","region, its defining triples, its vector field"
+"M, (sigma_1,...,sigma_M), H_j=H(kappa_j,s_j)","number of segments, itinerary, switching hyperplanes"
+"gamma_j, tau_j, q_j, tau","arcs, durations, switching points, period"
+"S_j, P","number of pieces of the segment j, number of all pieces"
+"j(p), gamma^p","segment that contains the piece p, arc on the piece p"
+"theta_j, lambda_j, a^p_i","coordinates of q_j in H_j, half the duration of a piece, Chebyshev coefficients"
+"nu, omega_k, l^1_nu","weight nu=2, weights omega_0=1, omega_k=2nu^k, weighted l^1 space"
+"X, C, Pi_m, X_m, N","space of unknowns, its components, projection, its range, N=dim X_m"
+"F, F_m","zero-finding map, its Galerkin projection"
+"A_m, A+, A",approximate inverse of DF_m(xbar); approximations of DF(xbar) and of its inverse (Section 4.1)
+"Y, Z_0,...,Z_3, p(r)","bounds of Theorem 4.2, radii polynomial (4.3)"
+"r_min, r_max",radii at which p(r)<0 is verified
+"U_(j,l), L_j","boxes of the itinerary certificate, their number"
+"P, mu, M","return map, Floquet multipliers, product of matrix exponentials"
