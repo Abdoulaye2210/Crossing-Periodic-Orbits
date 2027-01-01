@@ -17,14 +17,15 @@ from numpy.polynomial import chebyshev
 from scipy.integrate import solve_ivp
 
 ROOT = Path(__file__).resolve().parents[1]
-COLOR = {1: "#0072BD", 2: "#D95319", 3: "#4B8A12"}     # regions u1 < -1, |u1| < 1, u1 > 1
-PALE, DASH = "#D3D8DB", (0, (5, 2.6))
+COLOR = {1: "#56B4E9", 2: "#F28C6A", 3: "#7CC47F"}     # regions u1 < -1, |u1| < 1, u1 > 1
+PALE, DASH = "#DADFE2", (0, (5, 2.6))
+INK, DARK = "#3A3F44", "#667077"                        # letters; reference lines and marks
 plt.rcParams.update({
     "font.family": "serif", "font.serif": ["cmr10"], "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True,
     "font.size": 12, "axes.labelsize": 13, "axes.titlesize": 12.5, "legend.fontsize": 11.5, "xtick.labelsize": 10.5, "ytick.labelsize": 10.5,
-    "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True, "xtick.minor.visible": True, "ytick.minor.visible": True,
-    "xtick.major.size": 6, "ytick.major.size": 6, "xtick.minor.size": 3, "ytick.minor.size": 3,
-    "legend.fancybox": False, "legend.edgecolor": "black", "legend.framealpha": 1.0})
+    "axes.linewidth": 0.7, "axes.edgecolor": "#8A9095", "axes.labelcolor": INK, "text.color": INK,
+    "xtick.color": "#8A9095", "ytick.color": "#8A9095", "xtick.labelcolor": INK, "ytick.labelcolor": INK, "xtick.major.width": 0.7, "ytick.major.width": 0.7,
+    "axes.grid": True, "grid.color": "#E9ECEE", "grid.linewidth": 0.7, "axes.axisbelow": True, "lines.solid_capstyle": "round", "legend.frameon": False})
 
 
 def panel(fig, left, bottom, width, height):
@@ -34,10 +35,9 @@ def panel(fig, left, bottom, width, height):
 
 
 def legend(fig, handles, y, **options):
-    """Legend in a thin box below the axes; y is its upper side in inches."""
+    """Legend below the axes; y is its upper side in inches."""
     w, h = fig.get_size_inches()
-    box = fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.515, y / h), ncols=len(handles), borderaxespad=0, borderpad=0.5, **options)
-    box.get_frame().set_linewidth(0.7)
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.515, y / h), ncols=len(handles), borderaxespad=0, borderpad=0.5, **options)
 
 
 def direction(ax, x, y, at, color, size=12):
@@ -79,7 +79,7 @@ for n, (label, places) in enumerate(ORBITS.items()):
     ax = panel(fig, 0.68 + 3.38 * column, 6.25 - 2.55 * row, 2.82, 2.08)
     ax.plot(scroll[0], scroll[1], color=PALE, lw=0.35, zorder=1, rasterized=True)
     for s in (-1, 1):
-        ax.axvline(s, color="black", lw=1.0, ls=DASH, zorder=2)
+        ax.axvline(s, color=DARK, lw=1.0, ls=DASH, zorder=2)
     arcs, period = orbit(label)
     for r, q in arcs:
         ax.plot(q[0], q[1], color=COLOR[r], lw=1.9, zorder=3)
@@ -90,5 +90,5 @@ for n, (label, places) in enumerate(ORBITS.items()):
     ax.set_title(f"({'abcdef'[n]}) $\\mathrm{{D}}_{{{label[1:]}}}$, period {period:.3f}", loc="left", fontsize=12)
     ax.set_xlabel("$u_1$" if row == 2 else ""); ax.set_ylabel("$u_2$" if column == 0 else "", labelpad=1)
 line = lambda color, label, width=2.2, style="-": Line2D([], [], color=color, lw=width, ls=style, label=label)
-legend(fig, [line(COLOR[1], "$u_1<-1$"), line(COLOR[2], "$|u_1|<1$"), line(COLOR[3], "$u_1>1$"), line("black", r"planes $u_1=\pm1$", 1.0, DASH), line(PALE, "attractor", 3)], 0.5, columnspacing=1.0, handlelength=1.9)
+legend(fig, [line(COLOR[1], "$u_1<-1$"), line(COLOR[2], "$|u_1|<1$"), line(COLOR[3], "$u_1>1$"), line(DARK, r"planes $u_1=\pm1$", 1.0, DASH), line(PALE, "attractor", 3)], 0.5, columnspacing=1.0, handlelength=1.9)
 fig.savefig(ROOT / "docs" / "orbits.png", dpi=240)
