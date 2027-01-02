@@ -25,11 +25,11 @@ trajectory. The program `docs/orbits.py` draws this picture from the files in `r
 
 | System | Orbits | In the paper | Files |
 |---|---|---|---|
-| Planar Filippov system | 4 nested orbits, one of them with a sliding segment | Theorem 1.1 | `results/F1.json`, `F2.json`, `F3.json`, `G0.json` |
-| The same system for all beta in [0.79, 0.84] | 4 branches of orbits | Theorem 1.2 | `verified_extra/branch_G0.json` to `branch_G3.json` |
-| Chua's circuit, spiral regime | 28 orbits | Theorem 1.3 | `results/S1.json` and the other files S followed by the word |
-| Chua's circuit, double scroll regime | 17 orbits | Theorem 1.3 | `results/D0.json` to `D16.json` |
-| Lorenz system with a relay | 12 orbits, or 21 with their mirror images | Theorem 1.4 | `results/LR.json`, `LLR.json` and so on, named by their words |
+| Planar Filippov system | 4 nested orbits, one of them with a sliding segment | Theorem&nbsp;1.1 | `results/F1.json`, `F2.json`, `F3.json`, `G0.json` |
+| The same system for all $`\beta \in [0.79, 0.84]`$ | 4 branches of orbits | Theorem&nbsp;1.2 | `verified_extra/branch_G0.json` to `branch_G3.json` |
+| Chua's circuit, spiral regime | 28 orbits | Theorem&nbsp;1.3 | `results/S1.json` and the other files S followed by the word |
+| Chua's circuit, double scroll regime | 17 orbits | Theorem&nbsp;1.3 | `results/D0.json` to `D16.json` |
+| Lorenz system with a relay | 12 orbits, or 21 with their mirror images | Theorem&nbsp;1.4 | `results/LR.json`, `LLR.json` and so on, named by their words |
 
 ## Contents
 
@@ -106,7 +106,7 @@ matplotlib takes its own copy of Computer Modern.
     python3 scripts/check_all.py
 
 This recomputes, from the stored data alone, the 61 proofs with their itinerary certificates, periods, multipliers and
-words, the exact check, the symmetry tests, the comparison of the orbits of Theorems 1.1 and 1.2 at beta = 0.83061, the comparisons
+words, the exact check, the symmetry tests, the comparison of the orbits of Theorems 1.1 and 1.2 at $`\beta = 0.83061`$, the comparisons
 on which the statements on distinctness, mirror images and nesting rest, the
 multipliers of Theorem 6.5 and the second proof for the orbits of Chua's circuit; then it rebuilds every table of the paper in a temporary directory and compares it with the tables in `tables/`. It
 ends with "all ... tables agree with the paper" and exit code 0, or names what differs. Bounds of the size of the
@@ -126,8 +126,10 @@ does the same for the ten figures (about two minutes). It prints one line for ea
 
 Not included in `check_all.py`, because they take longer:
 
-    python3 scripts/continuation.py G0 G1 G2 G3          # the branches of Theorem 1.2, about half an hour
-    python3 scripts/compare_single.py sweep F1 F2 F3 S1 S2 S4 S8a S16 D1 D3 D7 D16      # Appendix B, about an hour
+    # the branches of Theorem 1.2, about half an hour
+    python3 scripts/continuation.py G0 G1 G2 G3
+    # Appendix B, about an hour
+    python3 scripts/compare_single.py sweep F1 F2 F3 S1 S2 S4 S8a S16 D1 D3 D7 D16
 
 The second one is run after deleting the files in `compare/`; the setting with pieces and no scaling is skipped for S16
 with the environment variable `SKIP_SETTINGS=pieces_unscaled`, and the orbits S16 and D16 need `NCAP=5000`.
@@ -169,7 +171,8 @@ The programs and data can be cited as
 @misc{Thiam2026CrossingOrbitsCode,
   author       = {Thiam, Abdoulaye},
   title        = {Crossing periodic orbits of piecewise-smooth systems: programs and data},
-  howpublished = {GitHub repository, \url{https://github.com/Abdoulaye2210/Crossing-Periodic-Orbits}},
+  howpublished = {GitHub repository,
+                  \url{https://github.com/Abdoulaye2210/Crossing-Periodic-Orbits}},
   year         = {2026}
 }
 ```
