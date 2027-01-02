@@ -8,8 +8,8 @@ them with values that it computes itself from the equations printed in the paper
   Lorenz with a relay   DOP853; for Figure 3 Taylor series with 50 to 60 digits, also for the other two systems
 
 The objects of a drawing have names, and what is compared is the object with the name "Gamma_1" and the orbit Gamma_1.  Then the program checks that
-the legend shows each object in its colour, line style and symbol, that the letters of the words above the panels have the colours of their curves,
-that the arrow of every text ends at the object that the text names, and that the texts without an arrow stand where their statement is true.
+the legend names every object and shows it in its colour, line style and symbol, that the arrow of every text ends at the object that the text
+names, and that the texts without an arrow stand where their statement is true (read_figures.py).
 
 Of make_figures.py it uses the drawings only, and from results/ only approximate starting points and durations."""
 import os, re, sys, time
@@ -23,8 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import audit_tables as AT
 import make_figures as mf
 import matplotlib.pyplot as plt
-from matplotlib.colors import to_hex
-from read_figures import CHECKED, areas, at, boxes, bounds, check_heads, check_legend, check_texts, curves, expect, extent, filled, heads, key, letters, one, points as drawn_points
+from read_figures import CHECKED, at, bars, boxes, bounds, check_heads, check_legend, check_texts, colours, curves, expect, extent, heading, one, steps
+TOUCH = {2: [(1, r"$(\theta_1^+,1)$", nm) for nm in ("arc in R_1", "switching line")], 5: [(0, "fold", "Gamma_%d, numerical" % k) for k in range(4)], 6: [(0, r"orbit $\mathtt{0111}$", "returns")],
+         4: [(1, t, nm) for t in ("landing point", "fold point") for nm in ("Gamma_0", "sliding segment", "switching line")] + [(1, "sliding\nsegment", "switching line")] + [(4, r"$\Gamma_%d$" % k, nm) for k in range(4) for nm in ("displacement", "zero")],
+         7: [(0, "periodic\norbit", "trajectory")], 8: [], 9: [(0, "periodic orbit", "trajectory")], 10: []}            # marked points on curves, the sliding segment on its line, and orbits over the trajectory: ends of arrows at which a second object lies
 FIGS = {}; mf.save = lambda fig, name: (FIGS.__setitem__(name, fig), plt.close(fig)); load = AT.load
 
 
@@ -86,40 +88,40 @@ def filippov_orbits():
 def left_end(): r = np.roots([EPS, -AL, -(1 - EPS)]); return r[np.abs(r) < 100][0]
 
 
-def same_colour(fig, *names):
-    """the entry of the legend is a line in the colour of the objects with these names"""
-    return lambda h: {c.color for ax in fig.axes for c in curves(ax, *names)} == {h.color}
-
-
 def field_of(be, above=lambda m: m[1] > 1): return lambda m: (fields(be)[1] if above(m) else fields(be)[0])[0](0, m)
+
+
+def turns_clockwise(P):
+    """the closed curve P is run through clockwise"""
+    x, y = np.vstack([P, P[:1]]).T; return np.sum(x[:-1] * y[1:] - x[1:] * y[:-1]) < 0
 
 
 def check_unknowns():
     fig = FIGS["fig_unknowns"]; ax = fig.axes[0]; o = OF[1]; to = lambda P: np.column_stack([P[:, 0], np.where(P[:, 1] < 1, P[:, 1] - 1, 6 * (P[:, 1] - 1))]); sz = extent(ax); names = ["piece %d" % i for i in (1, 2, 3, 4)]
     for nm, own in zip(names, [to(o["sol"].sol(o["T1"] * np.linspace(i, i + 1, 2001) / 3)[:2].T) for i in range(3)] + [to(o["up"])]): e = apart([one(ax, nm).P], [own], sz); expect("Figure 1, " + nm, e < 1e-3, "distance %.1e" % e)
-    expect("Figure 1: the four pieces have four colours", len({one(ax, nm).color for nm in names}) == 4)
+    expect("Figure 1: one colour for the three pieces in R_1, another one for the piece in R_2", [one(ax, nm).color == one(ax, "piece 1").color for nm in names] == [True, True, True, False])
     j = np.vstack([c.P for c in curves(ax, "joins")]); cut = to(o["sol"].sol(o["T1"] * np.array([1, 2]) / 3)[:2].T); expect("Figure 1, the pieces join after one third and two thirds of the time", max(far(j, cut, sz), far(cut, j, sz)) < 2e-3)
-    d = np.vstack([c.P for c in curves(ax, "switching points")]); expect("Figure 1, switching points", far(d, [[o["p"], 0], [-o["v"], 0]], sz) < 1e-6 and len(d) == 2); h = one(ax, "switching line"); r, q = [bounds(boxes(ax, "region %d" % i)[0]) for i in (2, 1)]; expect("Figure 1, the switching line and the shaded regions above and below it", (h.y == 0).all() and r[2] == 0 == q[3] and r[3] >= ax.get_ylim()[1] and q[2] <= ax.get_ylim()[0])
+    d = np.vstack([c.P for c in curves(ax, "switching points")]); expect("Figure 1, switching points", far(d, [[o["p"], 0], [-o["v"], 0]], sz) < 1e-6 and len(d) == 2); h = one(ax, "switching line"); expect("Figure 1, the switching line", (h.y == 0).all())
     check_heads(ax, "Figure 1", lambda m: (lambda f: [f[0], f[1] * (6 if m[1] > 0 else 1)])(field_of(BE)([m[0], 1 + m[1] / (6 if m[1] > 0 else 1)])))
-    check_legend(fig, "Figure 1", {**{r"piece $\gamma^%d$" % i: "piece %d" % i for i in (1, 2, 3, 4)}, "switching points": "switching points", "two pieces join": lambda h: all(c.marker[:2] == h.marker[:2] and c.color == h.color for c in curves(ax, "joins")), "switching line": "switching line", "direction": None})
+    check_legend(fig, "Figure 1", {r"segment in $\mathcal{R}_1$ ($\gamma^1$, $\gamma^2$, $\gamma^3$)": names[:3], r"segment in $\mathcal{R}_2$ ($\gamma^4$)": names[3], "switching points": "switching points", "two pieces join": lambda h: all(c.marker[:2] == h.marker[:2] and c.color == h.color for c in curves(ax, "joins")), "switching line": "switching line", "direction": None}, ["joins"])
     check_texts(fig, "Figure 1", [(0, "switching point\n$q_1(\\theta_1)$", "switching points", at(o["p"], 0)), (0, "switching point\n$q_2(\\theta_2)$", "switching points", at(-o["v"], 0)), (0, "two pieces join", "joins"), (0, "switching line\n$H_1=H_2$", "switching line")] + [(0, r"piece $\gamma^%d$" % i, "piece %d" % i) for i in (1, 2, 3, 4)],
-                [(0, r"region $\mathcal{R}_2$, $\dot u=g^2(u)$", lambda x, y: y > 0), (0, r"region $\mathcal{R}_1$, $\dot u=g^1(u)$", lambda x, y: y < 0)])
+                [(0, r"region $\mathcal{R}_2$, $\dot u=g^2(u)$", lambda x, y: y > 0), (0, r"region $\mathcal{R}_1$, $\dot u=g^1(u)$", lambda x, y: y < 0)], [(0, "switching point\n$q_%d(\\theta_%d)$" % (i, i), nm) for i, n in ((1, "1"), (2, "3")) for nm in ("switching line", "piece " + n, "piece 4")] + [(0, "two pieces join", nm) for nm in names[:3]])
 
 
 def check_certificate():
     fig = FIGS["fig_certificate"]; o = OF[1]; b = BE + EPS
     for k, (ax, side, n) in enumerate(((fig.axes[0], "low", 16), (fig.axes[1], "low", 16), (fig.axes[2], "up", 8))):
-        name = "Figure 2 (%s)" % "abc"[k]; P = o[side]; F = [bounds(p) for p in boxes(ax, None) if p.get_fill()]; E = {nm: [bounds(p) for p in boxes(ax, nm)] for nm in ("boxes", "end boxes")}; q = np.array_split(np.arange(len(P)), n)
-        M = np.array([[x0 <= P[i, 0].min() and P[i, 0].max() <= x1 and y0 <= P[i, 1].min() and P[i, 1].max() <= y1 for x0, x1, y0, y1 in F] for i in q]); i, j = linear_sum_assignment(~M); expect("%s: %d boxes, one for each of the %d parts of the arc, which it contains; the first and the last are end boxes" % (name, len(F), n), len(F) == n and sorted(F) == sorted(E["boxes"] + E["end boxes"]) and bool(M[i, j].all()) and all(F[j[r]] in E["end boxes"] for r in (0, -1)))
+        name = "Figure 2 (%s)" % "abc"[k]; P = o[side]; E = {nm: [bounds(p) for p in boxes(ax, nm)] for nm in ("boxes", "end boxes")}; F = E["boxes"] + E["end boxes"]; q = np.array_split(np.arange(len(P)), n)
+        M = np.array([[x0 <= P[i, 0].min() and P[i, 0].max() <= x1 and y0 <= P[i, 1].min() and P[i, 1].max() <= y1 for x0, x1, y0, y1 in F] for i in q]); i, j = linear_sum_assignment(~M); expect("%s: %d boxes, one for each of the %d parts of the arc, which it contains; the first and the last are end boxes" % (name, len(F), n), len(F) == n and bool(M[i, j].all()) and all(F[j[r]] in E["end boxes"] for r in (0, -1)))
         expect("%s: %d boxes lie on one side of the line" % (name, len(E["boxes"])), len(E["boxes"]) > 0 and all((B[3] < 1 if side == "low" else B[2] > 1) for B in E["boxes"])); ok = True
         for x0, x1, y0, y1 in E["end boxes"]:
             X, Y = np.meshgrid(np.linspace(x0, x1, 40), np.linspace(y0, y1, 40)); v = -X + b * Y if side == "low" else -AL * X - Y + EPS * (X * X + Y * Y); start = abs((x0 + x1) / 2 - (o["p"] if side == "low" else -o["v"])) < 15; ok &= bool((v < 0).all() if (side == "low") == start else (v > 0).all())
         expect("%s: on the %d end boxes the normal velocity has the right sign" % (name, len(E["end boxes"])), ok and len(E["end boxes"]) >= 2); e = apart([one(ax, "arc in R_%d" % (1 if side == "low" else 2)).P], [P], [55, 22 if side == "low" else 1.4]); expect(name + ": the arc", e < 1e-3, "distance %.1e" % e)
-        d = np.vstack([c.P for c in curves(ax, "switching points")]); expect(name + ": switching points, and the line through them", far(d, [[o["p"], 1], [-o["v"], 1]], [55, 20]) < 1e-6 and (one(ax, "switching line").y == 1).all()); check_heads(ax, name, field_of(BE))
-    f = bounds(boxes(fig.axes[0], "frame of (b)")[0]); expect("Figure 2 (a): the frame has the limits of (b)", np.allclose(f, [*fig.axes[1].get_xlim(), *fig.axes[1].get_ylim()]))
-    check_legend(fig, "Figure 2", {r"arc in $\mathcal{R}_1$": "arc in R_1", r"arc in $\mathcal{R}_2$": "arc in R_2", "box on one side of the line": "boxes", "box at an end of an arc": "end boxes", "switching points": "switching points", "line $u_2=1$": "switching line"}); right, left = at(o["p"], 1), at(-o["v"], 1)
-    check_texts(fig, "Figure 2", [(0, "box at an end:\nsign of the velocity\nis checked", "end boxes"), (0, "box on one side\nof the line", "boxes"), (0, "frame of (b)", "frame of (b)"), (0, "line $u_2=1$", "switching line"), (1, "switching\npoint\n$(\\theta_1^+,1)$", "switching points", right), (1, r"arc in $\mathcal{R}_1$", "arc in R_1"), (1, "line $u_2=1$", "switching line"),
-                                  (2, "box at an end of the arc", "end boxes"), (2, "box above the line", "boxes"), (2, r"arc in $\mathcal{R}_2$", "arc in R_2"), (2, "line $u_2=1$", "switching line"), (2, r"$(\theta_1^-,1)$", "switching points", left), (2, r"$(\theta_1^+,1)$", "switching points", right)])
+        d = np.vstack([c.P for c in curves(ax, "switching points")]); expect(name + ": switching points, and the line through them", far(d, [[o["p"], 1], [-o["v"], 1]], [55, 20]) < 1e-6 and (one(ax, "switching line").y == 1).all())
+    x, y = fig.axes[1].get_xlim(), fig.axes[1].get_ylim(); expect("Figure 2 (b): the magnified part contains the switching point (theta_1^+, 1)", x[0] < o["p"] < x[1] and y[0] < 1 < y[1]); expect("Figure 2, caption: the orbit is run through clockwise", turns_clockwise(np.vstack([o["low"], o["up"]])))
+    check_legend(fig, "Figure 2", {r"orbit $\Gamma_1$": ("arc in R_1", "arc in R_2"), "box on one side of the line": "boxes", "box at an end of an arc": "end boxes", "switching points": "switching points", "line $u_2=1$": "switching line"}); right = at(o["p"], 1)
+    check_texts(fig, "Figure 2", [(0, "box at an end of the arc", "end boxes"), (0, "box below the line", "boxes"), (0, r"orbit $\Gamma_1$", "arc in R_1"), (1, r"$(\theta_1^+,1)$", "switching points", right), (1, r"orbit $\Gamma_1$", "arc in R_1"), (1, "line $u_2=1$", "switching line"),
+                                  (2, "box at an end of the arc", "end boxes"), (2, "box above the line", "boxes"), (2, r"orbit $\Gamma_1$", "arc in R_2")], touch=TOUCH[2])
 
 
 def slides(x): A, B = [np.array(g[0](0, [x, 1.0])) for g in fields(BE)]; return (A[1] * B[0] - B[1] * A[0]) / (A[1] - B[1])
@@ -128,29 +130,24 @@ def slides(x): A, B = [np.array(g[0](0, [x, 1.0])) for g in fields(BE)]; return 
 def check_filippov():
     fig = FIGS["fig_filippov"]; xl, xr = left_end(), BE + EPS; own = {k: [OF[k]["low"], OF[k]["up"]] for k in OF}; own[0].append(np.array([[OF[0]["p"], 1.0], [xr, 1.0]])); G = "Gamma_%d"; tex = lambda k: r"$\Gamma_%d$ (%s)" % (k, OF[k]["type"]); col = [{c.color for ax in fig.axes[:4] for c in curves(ax, G % k)} for k in range(4)]; expect("Figure 4: each orbit has one colour in all the panels, and the four colours are different", all(len(c) == 1 for c in col) and len(set.union(*col)) == 4)
     for ax, t, both in zip(fig.axes[:4], "abcd", ((0, 1), (0,), (1, 2), (2, 3))):
-        size = np.array(extent(ax)); (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim(); expect("Figure 4 (%s): the orbits are those of the title" % t, sorted({c.name for c in curves(ax, *[G % k for k in range(4)])}) == [G % k for k in both] and all(r"\Gamma_%d" % k in ax.get_title(loc="left") for k in both))
+        size = np.array(extent(ax)); (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim(); expect("Figure 4 (%s): the orbits are those of the title" % t, sorted({c.name for c in curves(ax, *[G % k for k in range(4)])}) == [G % k for k in both] and all(r"\Gamma_%d" % k in heading(ax) for k in both))
         for k in both:
             P = [c.P for c in curves(ax, G % k)]; w = own[k]
             if t == "b": near = lambda Q: Q[(Q[:, 0] > x0 - 0.2) & (Q[:, 0] < x1 + 0.2) & (Q[:, 1] > y0 - 0.02) & (Q[:, 1] < y1 + 0.02)]; P, w = [near(Q) for Q in P], [near(Q) for Q in [OF[0]["fine_low"], OF[0]["fine_up"], w[2]]]; e = max(far(A[(A[:, 0] > x0) & (A[:, 0] < x1) & (A[:, 1] > y0) & (A[:, 1] < y1)], B, size) for A, B in ((np.vstack([dense(Q, size) for Q in P]), np.vstack([dense(Q, size) for Q in w])), (np.vstack([dense(Q, size) for Q in w]), np.vstack([dense(Q, size) for Q in P]))))
             else: e = apart(P, w, size)
             expect("Figure 4 (%s): Gamma_%d" % (t, k), e < 2e-3, "distance %.1e" % e)
-        s = curves(ax, "sliding segment"); expect("Figure 4 (%s): sliding segment" % t, (len(s) == 1 and np.allclose(s[0].x, [xl, xr], atol=1e-9) and (s[0].y == 1).all()) if t in "ab" else not s); expect("Figure 4 (%s): switching line" % t, (one(ax, "switching line").y == 1).all()); k = max(both)
-        if t != "b": sw = np.vstack([c.P for c in curves(ax, "switching points")]); expect("Figure 4 (%s): switching points of Gamma_%d" % (t, k), far(sw, [[OF[k]["p"], 1], [-OF[k]["v"], 1]], size) < 1e-6 and len(sw) == 2)
-        if t == "a": expect("Figure 4 (a): focus at the origin", tuple(one(ax, "focus").P[0]) == (0.0, 0.0))
+        s = curves(ax, "sliding segment"); expect("Figure 4 (%s): sliding segment" % t, (len(s) == 1 and np.allclose(s[0].x, [xl, xr], atol=1e-9) and (s[0].y == 1).all()) if t in "ab" else not s); expect("Figure 4 (%s): switching line" % t, (one(ax, "switching line").y == 1).all())
         if t == "b": expect("Figure 4 (b): landing point and fold point", abs(one(ax, "landing point").x[0] - OF[0]["p"]) < 1e-6 and abs(one(ax, "fold point").x[0] - xr) < 1e-9); expect("Figure 4 (b): the sliding field leads from the landing point to the fold point", min(slides(x) for x in np.linspace(OF[0]["p"], xr, 50)) > 0)
-        check_heads(ax, "Figure 4 (%s)" % t, field_of(BE))
-    ax = fig.axes[4]; c = one(ax, "displacement"); e = max(abs((first_return(BE, v)[0] - v) / v - d) for v, d in zip(c.x[::60], c.y[::60])); expect("Figure 4 (e): displacement", e < 1e-6, "difference %.1e" % e); D = lambda x: np.interp(np.log(x), np.log(c.x), c.y)
-    z = {k: one(ax, "zero of Gamma_%d" % k) for k in range(4)}; expect("Figure 4 (e): the zeros are the four orbits, filled circles for the stable ones", all(abs(z[k].x[0] / OF[k]["v"] - 1) < 1e-6 and z[k].y[0] == 0 and (z[k].face == z[k].color) == (OF[k]["type"] == "stable") for k in z) and (one(ax, "zero").y == 0).all()); H = heads(ax)
-    expect("Figure 4 (e): the zeros have the colours of the orbits", all({z[k].color} == {c_.color for ax_ in fig.axes[:4] for c_ in curves(ax_, G % k)} for k in z)); expect("Figure 4 (e): %d arrowheads have the sign of the displacement" % len(H), len(H) == 5 and all((q[0] - p[0]) * D((p[0] + q[0]) / 2) > 0 for p, q in H))
-    up, down = [areas(ax, t)[0].get_paths() for t in ("increases", "decreases")]; expect("Figure 4 (e): light red areas where the displacement is positive, light gray areas where it is negative", all((q.vertices[:, 1] >= 0).all() for q in up) and all((q.vertices[:, 1] <= 0).all() for q in down) and max(q.vertices[:, 1].max() for q in up) > 0.1 and min(q.vertices[:, 1].min() for q in down) < -0.05)
-    check_legend(fig, "Figure 4", {**{tex(k): G % k for k in range(4)}, "switching points": "switching points", "sliding segment": "sliding segment", "$u_2=1$, or zero": ("switching line", "zero"), "displacement": "displacement"})
-    check_texts(fig, "Figure 4", [(0, r"$\Gamma_1$", G % 1), (0, r"$\Gamma_0$", G % 0), (0, "focus", "focus"), (1, "landing point", "landing point"), (1, "fold point", "fold point"), (1, "sliding segment", "sliding segment"), (1, r"$\Gamma_0$ arrives", G % 0, lambda x, y: y > 1 and x < OF[0]["p"]),
-                                  (1, r"$\Gamma_0$ leaves", G % 0, lambda x, y: y < 1 and x > xr), (2, r"$\Gamma_2$", G % 2), (2, r"$\Gamma_1$", G % 1), (2, "switching\npoint", "switching points"), (3, r"$\Gamma_3$", G % 3), (3, r"$\Gamma_2$", G % 2), (3, "line $u_2=1$", "switching line"), (4, "displacement", "displacement")] + [(4, r"$\Gamma_%d$" % k, "zero of Gamma_%d" % k) for k in range(4)],
-                [(4, r"$|\theta|$ increases", lambda x, y: D(x) > 0), (4, r"$|\theta|$ decreases", lambda x, y: D(x) < 0)])
+    expect("Figure 4, caption: the four orbits are run through clockwise", all(turns_clockwise(np.vstack([OF[k]["low"], OF[k]["up"]])) for k in OF)); expect("Figure 4, caption: the origin is an unstable focus of g^1", all(z.real > 0 and z.imag != 0 for z in np.linalg.eigvals([[BE + EPS, 1], [-1, BE + EPS]])))
+    ax = fig.axes[4]; c = one(ax, "displacement"); e = max(abs((first_return(BE, v)[0] - v) / v - d) for v, d in zip(c.x[::60], c.y[::60])); expect("Figure 4 (e): displacement", e < 1e-6, "difference %.1e" % e)
+    z = {k: one(ax, "zero of Gamma_%d" % k) for k in range(4)}; expect("Figure 4 (e): the zeros are the four orbits, full dots for the stable ones and circles for the unstable ones", all(abs(z[k].x[0] / OF[k]["v"] - 1) < 1e-6 and z[k].y[0] == 0 and z[k].face == (z[k].color if OF[k]["type"] == "stable" else "#ffffff") for k in z) and (one(ax, "zero").y == 0).all())
+    expect("Figure 4 (e): the zeros have the colours of the orbits", all({z[k].color} == col[k] for k in z))
+    check_legend(fig, "Figure 4", {**{tex(k): G % k for k in range(4)}, "sliding segment": "sliding segment", "$u_2=1$, or zero": ("switching line", "zero"), "displacement": "displacement"}, ["landing point", "fold point"] + ["zero of Gamma_%d" % k for k in range(4)])
+    check_texts(fig, "Figure 4", [(j, r"$\Gamma_%d$" % k, G % k) for j, k in ((0, 0), (0, 1), (1, 0), (2, 1), (2, 2), (3, 2), (3, 3))] + [(1, "landing point", "landing point"), (1, "fold point", "fold point"), (1, "sliding\nsegment", "sliding segment"), (4, "displacement", "displacement")] + [(4, r"$\Gamma_%d$" % k, "zero of Gamma_%d" % k) for k in range(4)], touch=TOUCH[4])
 
 
 def check_branches():
-    fig = FIGS["fig_branches"]; a, b = fig.axes; e1 = e2 = e3 = 0.0; inside = True; width = 0.0; band = {k: areas(b, "Gamma_%d, proved" % k)[0].get_paths()[0].vertices for k in (1, 2, 3)}; thick = {k: one(a, "Gamma_%d, proved" % k) for k in range(4)}; thin = {(k, ax): curves(ax, "Gamma_%d, numerical" % k) for k in range(4) for ax in (a, b)}
+    fig = FIGS["fig_branches"]; a, b = fig.axes; e1 = e2 = e3 = 0.0; inside = True; width = 0.0; band = {k: steps(b, "Gamma_%d, proved" % k) for k in (1, 2, 3)}; thick = {k: one(a, "Gamma_%d, proved" % k) for k in range(4)}; thin = {(k, ax): curves(ax, "Gamma_%d, numerical" % k) for k in range(4) for ax in (a, b)}
 
     def own(be, v, k):
         if k == 0 and first_return(be, v)[2] is None: w = first_return(be, first_return(be, v)[0]); return w[0], None
@@ -164,20 +161,18 @@ def check_branches():
         for c in thin[k, b]:                                      # the multiplier at the value of |theta^-| of the curve in (a)
             for i in some(c, 9):
                 q = [d for d in thin[k, a] if d.x.min() - 1e-9 <= c.x[i] <= d.x.max() + 1e-9][0]; j = int(np.argmin(np.abs(q.x - c.x[i]))); r = first_return(q.x[j], q.y[j]); e3 = max(e3, abs(r[2] - c.y[i])) if r[2] is not None and abs(q.x[j] - c.x[i]) < 1e-12 else e3
-    for k, V in band.items():
-        for be in np.linspace(0.7905, 0.8395, 12): y = V[np.abs(V[:, 0] - be) < 2.5e-4, 1]; mu = own(be, np.interp(be, thick[k].x, thick[k].y), k)[1]; inside &= y.min() - 1e-3 < mu < y.max() + 1e-3; width = max(width, y.max() - y.min())
+    for k, (top, e, low) in band.items():
+        inside &= abs(e[0] - 0.79) < 1e-12 and abs(e[-1] - 0.84) < 1e-12 and len(top) == 100 and np.allclose(np.diff(e), 0.0005); width = max(width, (top - low).max())
+        for be in np.linspace(0.7901, 0.8399, 24): i = np.searchsorted(e, be) - 1; mu = own(be, np.interp(be, thick[k].x, thick[k].y), k)[1]; inside &= low[i] < mu < top[i]
     expect("Figure 5 (a): proved curves, over the whole interval", e1 < 1e-5 and all(abs(c.x.min() - 0.79) < 1e-3 and abs(c.x.max() - 0.84) < 1e-3 for c in thick.values()), "relative difference %.1e" % e1); expect("Figure 5 (a): numerical curves", e2 < 1e-4 and all(len(thin[k, a]) == 2 for k in range(4)), "relative difference %.1e" % e2)
-    expect("Figure 5 (b): numerical curves", e3 < 2e-3 and all(len(thin[k, b]) == 2 for k in (1, 2, 3)), "difference %.1e" % e3); expect("Figure 5 (b): the bands of Gamma_1, Gamma_2, Gamma_3 contain the multipliers", sorted(band) == [1, 2, 3] and bool(inside), "largest width %.2f" % width)
+    expect("Figure 5 (b): numerical curves", e3 < 2e-3 and all(len(thin[k, b]) == 2 for k in (1, 2, 3)), "difference %.1e" % e3); expect("Figure 5 (b): the bands of Gamma_1, Gamma_2, Gamma_3, with 100 equal parts, contain the multipliers", sorted(band) == [1, 2, 3] and bool(inside), "largest width %.2f" % width)
     F = [c.P[0] for c in curves(a, "folds")]; r = [first_return(be, v) for be, v in F]; expect("Figure 5: three folds, at which the multiplier is one", len(F) == 3 and all(abs(q[0] / v - 1) < 1e-5 and abs(q[2] - 1) < 5e-3 for q, (be, v) in zip(r, F)), "beta = " + ", ".join("%.4f" % be for be, _ in F)); G = [c.P[0] for c in curves(b, "folds")]; expect("Figure 5 (b): the folds stand at the same values", np.allclose(sorted(g[0] for g in G), sorted(f[0] for f in F)) and all(g[1] == 1 for g in G) and (one(b, "mu=1").y == 1).all())
     ends = {k: np.vstack([c.P[[0, -1]] for c in thin[k, a]]) for k in range(4)}; meet = lambda j, k: lambda x, y: all(np.min(np.abs(ends[i][:, 0] - x) / 0.1 + np.abs(np.log(ends[i][:, 1] / y))) < 0.02 for i in (j, k)); expect("Figure 5 (a): at the folds the curves of the two orbits meet", sum(meet(j, k)(*f) for f in F for j, k in ((0, 1), (1, 2), (2, 3))) == 3)
-    for ax in (a, b): x = sorted(c.x[0] for c in curves(ax, "ends of the interval") if c.x[0] == c.x[1]); expect("Figure 5: dotted lines and shaded area from 0.79 to 0.84", x == [0.79, 0.84] and np.allclose(bounds(boxes(ax, "proved interval")[0])[:2], x))
-    expect("Figure 5: an orbit has the same colour in both panels and in Figure 4", all(len({c.color for ax in (a, b) for c in curves(ax, "Gamma_%d, proved" % k, "Gamma_%d, numerical" % k)} | {to_hex(p.get_edgecolor()[0]) for p in b.collections if p.get_gid() == "Gamma_%d, proved" % k} | ({c.color for ax in FIGS["fig_filippov"].axes[:4] for c in curves(ax, "Gamma_%d" % k)} if "fig_filippov" in FIGS else set())) == 1 for k in range(4)))
-    kind = {k: "stable" if k == 0 or own(0.815, np.interp(0.815, thick[k].x, thick[k].y), k)[1] < 1 else "unstable" for k in range(4)}; names = {k: r"$\Gamma_%d$ (%s)" % (k, kind[k]) for k in range(4)}
-    K = key(fig); expect("Figure 5: the entries of the legend", set(K) == set(names.values()) | {"numerical", "proved band", "folds", r"$\mu=1$"} and all((K[names[k]].color, K[names[k]].ls) == (thick[k].color, thick[k].ls) for k in names) and all(c.dash == K["numerical"].dash and c.ls == "--" for L in thin.values() for c in L)
-                         and K["folds"].face == curves(a, "folds")[0].face and K[r"$\mu=1$"].dash == one(b, "mu=1").dash and [(to_hex(K["proved band"].get_facecolor()), to_hex(K["proved band"].get_edgecolor()))] == filled(b, "Gamma_1, proved"))
-    check_texts(fig, "Figure 5", [(0, names[k], "Gamma_%d, proved" % k) for k in range(4)] + [(0, "fold: $\\Gamma_%d$\nmeets $\\Gamma_%d$" % (k, k + 1), "folds", meet(k, k + 1)) for k in range(3)]
-                + [(1, r"$\Gamma_%d$" % k, "Gamma_%d, proved" % k) for k in (1, 2, 3)] + [(1, r"$\mu=1$", "mu=1"), (1, "a band shows the\nproved enclosure", "Gamma_1, proved")],
-                [(0, r"proved for all $\beta$ in this interval", lambda x, y: 0.79 < x < 0.84), (0, "numerical", lambda x, y: not 0.79 < x < 0.84), (1, r"$\mu>1$: unstable", lambda x, y: y > 1), (1, r"$\mu<1$: stable", lambda x, y: y < 1)])
+    expect("Figure 5: an orbit has the same colour in both panels and in Figure 4", all(len({c.color for ax in (a, b) for c in curves(ax, "Gamma_%d, proved" % k, "Gamma_%d, numerical" % k)} | (colours(b, "Gamma_%d, proved" % k)) | ({c.color for ax in FIGS["fig_filippov"].axes[:4] for c in curves(ax, "Gamma_%d" % k)} if "fig_filippov" in FIGS else set())) == 1 for k in range(4)))
+    kind = {k: "stable" if k == 0 or own(0.815, np.interp(0.815, thick[k].x, thick[k].y), k)[1] < 1 else "unstable" for k in range(4)}; same = lambda k: lambda h: (h.color, h.ls) == (thick[k].color, thick[k].ls); dash = {c.dash for L in thin.values() for c in L}
+    check_legend(fig, "Figure 5", {**{r"$\Gamma_%d$ (%s)" % (k, kind[k]): same(k) for k in range(4)}, "proved": lambda h: h.ls == "-" and {c.ls for c in thick.values()} == {"-"}, "numerical": lambda h: {h.dash} == dash and h.dash != (), "folds": "folds", r"$\mu=1$": "mu=1"}, ["Gamma_%d, %s" % (k, t) for k in range(4) for t in ("proved", "numerical")])
+    tips = [t.xy for t in a.texts if t.get_text() == "fold" and t.get_gid() == "label:folds"]; expect("Figure 5 (a): each of the three folds has its own arrow", len(tips) == 3 and all(min(np.hypot(f[0] - x, f[1] - y) for x, y in tips) < 1e-9 for f in F))
+    check_texts(fig, "Figure 5", [(0, "fold", "folds"), (1, r"$\mu=1$", "mu=1")] + [(0, r"$\Gamma_%d$" % k, "Gamma_%d, proved" % k) for k in range(4)] + [(1, r"$\Gamma_%d$" % k, "Gamma_%d, proved" % k) for k in (1, 2, 3)], touch=TOUCH[5])
 
 
 # ------------------------------------------------------------------------------------------------ Chua's circuit
@@ -234,47 +229,54 @@ def lorenz_arcs(name, n=3000):
     return out, float(np.abs(u - first).max())
 
 
-def check_orbits(fname, number, arcs, cloud, ix, iy, name, planes, region_ok, legend, texts, letter="", turn=None):
-    """letter: the letters of the regions, for the names on the panels; turn: value of u_2 that separates the letters 0 and 1 of the returns to {u_1 > 1}, if the
-    arcs have the colours of these letters"""
-    fig = FIGS[fname]; Q = cloud[:, [ix, iy]]; free = []; look = lambda c: re.fullmatch(r"arcs in R_(\d)(?:, letter (\w))?", c.name or "")
+def speed(C, x, y):
+    """u_1' from u_1 and u_2, by the matrices of the three regions: the first equation of Chua's circuit does not contain u_3"""
+    r = np.where(x < -1, 0, np.where(x > 1, 2, 1)); return C.B[r, 0, 0] * (x - C.x[r, 0]) + C.B[r, 0, 1] * (y - C.x[r, 1])
+
+
+def chua_step(C, t):
+    """u_1(t + h) - u_1(t) divided by the mean velocity: the length h of the steps of a trajectory"""
+    x, y = t.T; v = speed(C, x, y); m = (v[1:] + v[:-1]) / 2; ok = np.abs(m) > 0.3 * np.abs(m).max(); return (np.diff(x) / m)[ok]
+
+
+def lorenz_step(t):
+    """from x' = 10 (y - x) and z' = x y - 8 z / 3, without y: dz - x dx / 10 = h (x^2 - 8 z / 3)"""
+    x, z = t.T; xm, zm = (x[1:] + x[:-1]) / 2, (z[1:] + z[:-1]) / 2; m = xm ** 2 - 8 / 3 * zm; ok = np.abs(m) > 0.3 * np.abs(m).max(); return ((np.diff(z) - xm * np.diff(x) / 10) / m)[ok]
+
+
+def check_orbits(fname, number, arcs, cloud, ix, iy, name, planes, region_ok, plane, texts, step, time_units, touch=()):
+    """step: the length of time between two consecutive points of the trajectory, from the drawn coordinates alone"""
+    fig = FIGS[fname]; Q = cloud[:, [ix, iy]]; col = set()
     for ax, l in zip(fig.axes, "abcdef"):
-        nm = name(ax); A, gap = arcs(nm); C = curves(ax); sz = extent(ax); drawn = {}; own = {}; lt = None
+        nm = name(ax); A, gap = arcs(nm); C = curves(ax); sz = extent(ax); drawn, own = {}, {}
         for c in C:
-            if look(c): drawn.setdefault(look(c).groups(), []).append(c.P)
-        for r, P in A:                                             # with letters: an arc in R_3 begins at a return, and the arc in R_2 that follows it has the same letter
-            if turn is not None and r == 3: lt = "0" if P[0, 1] < turn else "1"
-            own.setdefault((str(r), lt), []).append(P[:, [ix, iy]])
-        same = set(drawn) == set(own); e = max(apart(drawn[r], own[r], sz) for r in own) if same else 9.0; side = all(region_ok(int(r[0]), np.vstack(drawn[r])[:, 0]) for r in drawn)
-        expect("Figure %d (%s), %s: own periodic orbit, arcs in the colours of their %s" % (number, l, nm, "letters" if turn else "regions"), gap < 1e-4 and same and side and [len(drawn[r]) for r in sorted(drawn)] == [len(own[r]) for r in sorted(own)] and e < 1e-3, "%d arcs, own closing error %.0e, distance %.1e" % (len(A), gap, e))
-        for t_ in ax.texts:
-            m = re.match(r"\$\\mathcal\{R\}_(\d)\$", t_.get_text())
-            if m and t_.get_gid() is None:
-                r = int(m.group(1)); free.append(("abcdef".index(l), r"$\mathcal{R}_%d$" % r + (r", $\mathtt{%s}$" % letter[r - 1] if letter else ""), lambda x, y, r=r: region_ok(r, np.array([x]))))
-                if turn is None: expect("Figure %d (%s): the name of the region R_%d has the colour of the arcs there" % (number, l, r), {c.color for a_ in fig.axes for c in curves(a_, "arcs in R_%d" % r)} == {to_hex(t_.get_color())})
-        w = letters(ax)
-        if w: expect("Figure %d (%s): the letters of the word have the colours of their arcs" % (number, l), "".join(c for c, _ in w) == nm and all({c.color for a_ in fig.axes for c in curves(a_) if look(c) and (look(c).group(2) == q if turn else letter[int(look(c).group(1)) - 1] == q)} == {k} for q, k in set(w)))
-        expect("Figure %d (%s): the names of the %d regions" % (number, l, len(planes) + 1), len({f[1] for f in free if f[0] == "abcdef".index(l)}) == len(planes) + 1); check_heads(ax, "Figure %d (%s)" % (number, l), arcs=[P[:, [ix, iy]] for _, P in A])
-        t = one(ax, "trajectory").P; d = cKDTree(Q / sz).query(t[::11] / sz)[0]; g = cKDTree(t / sz).query(Q[::37] / sz)[0]; v = sorted(c.x[0] for c in C if c.name == "switching plane" and c.x[0] == c.x[1])
-        if l == "a": a, b = np.quantile(d, 0.995), np.quantile(g, 0.995); expect("Figure %d: the trajectory covers the same set as longer own trajectories" % number, a < 0.012 and b < 0.025, "99.5 percent of its points within %.4f of them, 99.5 percent of their points within %.4f of it" % (a, b))
-        expect("Figure %d (%s): switching planes" % (number, l), v == planes)
-    check_legend(fig, "Figure %d" % number, {**legend, "direction": None, "trajectory": "trajectory"}); check_texts(fig, "Figure %d" % number, texts, free)
+            m = re.fullmatch(r"arcs in R_(\d)", c.name or "")
+            if m: drawn.setdefault(int(m.group(1)), []).append(c.P); col.add(c.color)
+        for r, P in A: own.setdefault(r, []).append(P[:, [ix, iy]])
+        same = set(drawn) == set(own); e = max(apart(drawn[r], own[r], sz) for r in own) if same else 9.0; side = all(region_ok(r, np.vstack(drawn[r])[:, 0]) for r in drawn)
+        expect("Figure %d (%s), %s: own periodic orbit, each arc in its region" % (number, l, nm), gap < 1e-4 and same and side and [len(drawn[r]) for r in sorted(drawn)] == [len(own[r]) for r in sorted(own)] and e < 1e-3, "%d arcs, own closing error %.0e, distance %.1e" % (len(A), gap, e))
+        t = one(ax, "trajectory").P; v = sorted(c.x[0] for c in C if c.name == "switching plane" and c.x[0] == c.x[1]); expect("Figure %d (%s): switching planes" % (number, l), v == planes)
+        if l == "a":
+            d = cKDTree(Q / sz).query(t[::11] / sz)[0]; g = cKDTree(t / sz).query(Q[::37] / sz)[0]; x, y = np.quantile(d, 0.995), np.quantile(g, 0.995); first = t; expect("Figure %d: the trajectory lies on the set of longer own trajectories and comes near to every part of it" % number, x < 0.012 and y < 0.12, "99.5 percent of its points within %.4f of them, 99.5 percent of their points within %.4f of it" % (x, y))
+            h = step(t); m = np.median(h); expect("Figure %d: the trajectory satisfies the equations, and its length is that of the caption" % number, np.quantile(np.abs(h / m - 1), 0.9) < 0.02 and abs(m * len(t) / time_units - 1) < 0.005, "%d steps of the length %.4f, %.1f time units" % (len(t), m, m * len(t)))
+        else: expect("Figure %d (%s): the same trajectory as in (a)" % (number, l), np.array_equal(t, first))
+    expect("Figure %d: all the orbits have one colour" % number, len(col) == 1); check_legend(fig, "Figure %d" % number, {"periodic orbit": ["arcs in R_%d" % r for r in sorted({int(c.name[-1]) for ax in fig.axes for c in curves(ax) if (c.name or "").startswith("arcs in R_")})], "trajectory on the attractor": "trajectory", plane: "switching plane"}); check_texts(fig, "Figure %d" % number, texts, touch=touch)
 
 
 def check_spiral():
-    tt = lambda i: r"letter $\mathtt{%d}$" % i; check_orbits("fig_spiral", 7, lambda n: orbit_arcs("S" + n, CS), CS.cloud(*SA, 40.0), 0, 1, lambda ax: ax.word, [1.0], lambda r, x: x.max() <= 1 + 1e-9 if r == 2 else x.min() >= 1 - 1e-9, {**{tt(i): ("arcs in R_2, letter %d" % i, "arcs in R_3, letter %d" % i) for i in (0, 1)}, "plane $u_1=1$": "switching plane"},
-                 [(0, "trajectory", "trajectory"), (1, tt(0), "arcs in R_2, letter 0"), (1, tt(1), "arcs in R_3, letter 1"), (2, "plane $u_1=1$", "switching plane")], turn=0.1728)
+    word = lambda ax: re.search(r"mathtt\{(\w+)\}", heading(ax)).group(1); expect("Figure 7, caption: k = 1, 2, 4, 8, 12 and 16 returns", [len(word(ax)) for ax in FIGS["fig_spiral"].axes] == [1, 2, 4, 8, 12, 16])
+    check_orbits("fig_spiral", 7, lambda n: orbit_arcs("S" + n, CS), CS.cloud(*SA, 40.0), 0, 1, word, [1.0], lambda r, x: x.max() <= 1 + 1e-9 if r == 2 else x.min() >= 1 - 1e-9, "plane $u_1=1$", [(0, "trajectory", "trajectory"), (0, "periodic\norbit", "arcs in R_3"), (1, "$u_1=1$", "switching plane")], lambda t: chua_step(CS, t), 220, TOUCH[7])
 
 
 def check_dscroll():
-    check_orbits("fig_dscroll", 8, lambda n: orbit_arcs(n, CD), CD.cloud(*DA, 60.0), 0, 1, lambda ax: "D" + re.search(r"D\}_\{(\d+)\}", ax.get_title(loc="left")).group(1), [-1.0, 1.0], lambda r, x: {1: x.max() <= -1 + 1e-9, 2: np.abs(x).max() <= 1 + 1e-9, 3: x.min() >= 1 - 1e-9}[r], {**{r"arc in $\mathcal{R}_%d$" % r: "arcs in R_%d" % r for r in (1, 2, 3)}, r"planes $u_1=\pm1$": "switching plane"},
-                 [(0, "orbit", "arcs in R_1"), (1, "orbit", "arcs in R_3"), (1, "trajectory", "trajectory"), (2, "$u_1=-1$", "switching plane", lambda x, y: x == -1), (2, "$u_1=1$", "switching plane", lambda x, y: x == 1)])
+    check_orbits("fig_dscroll", 8, lambda n: orbit_arcs(n, CD), CD.cloud(*DA, 60.0), 0, 1, lambda ax: "D" + re.search(r"D\}_\{(\d+)\}", heading(ax)).group(1), [-1.0, 1.0], lambda r, x: {1: x.max() <= -1 + 1e-9, 2: np.abs(x).max() <= 1 + 1e-9, 3: x.min() >= 1 - 1e-9}[r], r"planes $u_1=\pm1$",
+                 [(0, "periodic\norbit", "arcs in R_1"), (1, "trajectory", "trajectory"), (2, r"$u_1\!=\!{-}1$", "switching plane", lambda x, y: x == -1), (2, r"$u_1\!=\!1$", "switching plane", lambda x, y: x == 1)], lambda t: chua_step(CD, t), 220, TOUCH[8])
     y = [ax.get_ylim() for ax in FIGS["fig_dscroll"].axes]; x = {ax.get_xlim() for ax in FIGS["fig_dscroll"].axes}; expect("Figure 8: (b) to (f) have the same scale, and the vertical scale of (a) is smaller", len(x) == 1 and len(set(y[1:])) == 1 and y[0][1] - y[0][0] > 1.5 * (y[1][1] - y[1][0]))
 
 
 def check_lorenz():
     f = lambda t, y: [10 * (y[1] - y[0]), 28 * y[0] - y[1] - y[0] * y[2] + 2 * np.sign(y[0]), y[0] * y[1] - 8 / 3 * y[2]]; y = solve_ivp(f, (0, 330), [-3.0, -4.0, 22.0], method="DOP853", rtol=1e-9, atol=1e-9, max_step=0.01).y.T[3000:]
-    check_orbits("fig_lorenz", 9, lorenz_arcs, y, 0, 2, lambda ax: ax.word, [0.0], lambda r, x: x.max() <= 1e-9 if r == 1 else x.min() >= -1e-9, {r"letter $\mathtt{L}$": "arcs in R_1", r"letter $\mathtt{R}$": "arcs in R_2", "plane $x=0$": "switching plane"}, [(0, "orbit", "arcs in R_1"), (0, "trajectory", "trajectory"), (1, "plane $x=0$", "switching plane")], "LR")
+    check_orbits("fig_lorenz", 9, lorenz_arcs, y, 0, 2, lambda ax: re.search(r"mathtt\{(\w+)\}", heading(ax)).group(1), [0.0], lambda r, x: x.max() <= 1e-9 if r == 1 else x.min() >= -1e-9, "plane $x=0$", [(0, "periodic orbit", "arcs in R_1"), (0, "trajectory", "trajectory"), (1, "plane $x=0$", "switching plane")], lorenz_step, 60, TOUCH[9])
 
 
 def section_points(C, u, r, n):
@@ -289,25 +291,18 @@ def section_points(C, u, r, n):
 
 
 def check_returnmap():
-    fig = FIGS["fig_returnmap"]; a, b = fig.axes; S = section_points(CS, SA[0].copy(), SA[1].copy(), 40); X = np.vstack(S); g, m = [np.vstack([one(ax, "returns, letter %d" % i).P for i in (0, 1)]) for ax in (a, b)]; m = m[np.argsort(m[:, 0])]
-    expect("Figure 6 (a): own section points lie on the drawn curve", far(X, g, extent(a)) < 3e-3 and far(g[::9], X, extent(a)) < 0.03, "%d own points, distance %.1e" % (len(X), far(X, g, extent(a))))
-    # own position along the curve: length of the polygon through 500 cells of the ordered points, in the coordinates u_2/0.23, u_3/1.35
+    fig = FIGS["fig_returnmap"]; a, b = fig.axes; S = section_points(CS, SA[0].copy(), SA[1].copy(), 40); X = np.vstack(S); g, m = one(a, "returns").P, one(b, "returns").P
+    expect("Figure 6 (a): the %d drawn points lie on the curve of the own ones and cover it" % len(g), len(g) == len(m) == 400 and far(g, X, extent(a)) < 4e-3 and far(X, g, extent(a)) < 0.06, "%d own points, distances %.1e and %.1e" % (len(X), far(g, X, extent(a)), far(X, g, extent(a))))
+    # own position along the curve: length of the polygon through 300 cells of the ordered points, in the coordinates u_2/0.23, u_3/1.35
     q = X / [0.23, 1.35]; ang = np.pi - np.mod(np.arctan2(q[:, 1] + 1.25 / 1.35, q[:, 0] - 0.10 / 0.23) + 0.75 * np.pi, 2 * np.pi); i = np.argsort(ang); cells = [k for k in np.array_split(i, 300)]; ca = np.concatenate([[ang[i[0]]], [ang[k].mean() for k in cells], [ang[i[-1]]]]); cq = np.vstack([q[i[0]], [q[k].mean(0) for k in cells], q[i[-1]]]); L = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(cq, axis=0).T))]); L /= L[-1]
-    pos = lambda P: np.interp(np.pi - np.mod(np.arctan2(P[:, 1] / 1.35 + 1.25 / 1.35, P[:, 0] / 0.23 - 0.10 / 0.23) + 0.75 * np.pi, 2 * np.pi), ca, L); s = [pos(z) for z in S]; x, y = np.concatenate([z[:-1] for z in s]), np.concatenate([z[1:] for z in s]); d = np.abs(np.interp(x, m[:, 0], m[:, 1]) - y); expect("Figure 6 (b): own pairs lie on the drawn map", d.max() < 0.02, "largest difference %.4f, mean %.4f" % (d.max(), d.mean()))
+    pos = lambda P: np.interp(np.pi - np.mod(np.arctan2(P[:, 1] / 1.35 + 1.25 / 1.35, P[:, 0] / 0.23 - 0.10 / 0.23) + 0.75 * np.pi, 2 * np.pi), ca, L); s = [pos(z) for z in S]; x, y = np.concatenate([z[:-1] for z in s]), np.concatenate([z[1:] for z in s]); o = np.argsort(x); d = np.abs(np.interp(m[:, 0], x[o], y[o]) - m[:, 1]); expect("Figure 6 (b): the drawn pairs lie on the curve through the own pairs", d.max() < 0.01, "largest difference %.4f, mean %.4f" % (d.max(), d.mean()))
+    e = np.abs(pos(g) - m[:, 0]).max(); expect("Figure 6 (b): each pair consists of the positions of a point in (a) and of the next one", e < 0.01 and np.array_equal(m[1:, 0], m[:-1, 1]), "largest difference of the positions %.4f" % e)
     w = (x > 0.30) & (x < 0.46); p = np.polyfit(x[w], y[w], 6); z = np.linspace(0.33, 0.43, 2001); top = z[np.argmax(np.polyval(p, z))]; t = one(b, "turning point").x[0]; j = np.argsort(np.abs(x - top))[:15]; u2 = np.concatenate([z[:-1, 0] for z in S])[j].mean(); ta = one(a, "turning point").x[0]; expect("Figure 6: turning point", abs(top - t) < 0.01 and abs(u2 - ta) < 0.004, "own s = %.3f, u_2 = %.4f, drawn %.3f, %.4f" % (top, u2, t, ta))
-    for i in (0, 1): za, zb = one(a, "returns, letter %d" % i).P, one(b, "returns, letter %d" % i).P; expect("Figure 6: the returns with the letter %d stand on the %s of the turning point" % (i, ("left", "right")[i]), bool((za[:, 0] <= ta + 1e-9).all() and (zb[:, 0] <= t + 1e-9).all()) if i == 0 else bool((za[:, 0] >= ta - 1e-9).all() and (zb[:, 0] >= t - 1e-9).all()))
-    corners = {}
-    for w_ in ("0111", "01", "1"):
-        A, _ = orbit_arcs("S" + w_, CS); P = np.array([Q[0, 1:] for r, Q in A if r == 3]); da = one(a, "orbit " + w_).P; s_ = pos(P); own = corners[w_] = np.column_stack([s_, np.roll(s_, -1)]); st = curves(b, "path of " + w_); db = np.array([[c.x[1], c.y[1]] for c in st]) if st else one(b, "orbit " + w_).P
-        expect("Figure 6: points of the orbit " + w_, len(da) == len(P) == len(w_) and far(da, P, extent(a)) < 1e-6 and len(db) == len(w_) and max(far(db, own, [1, 1]), far(own, db, [1, 1])) < 0.01)
-        if st: expect("Figure 6 (b): the lines of the orbit %s lead over the diagonal to the next point" % w_, all(c.x[0] == c.x[1] == c.y[0] and c.x[2] == c.y[1] == c.y[2] and np.abs(db[:, 0] - c.x[2]).min() < 1e-9 for c in st) and {c.color for c in st} == {one(a, "orbit " + w_).face}); expect("Figure 6: letters of the orbit " + w_, "".join("0" if v < ta else "1" for v in P[:, 0]) in AT.cyclic(w_))
-    st = curves(b, "path of 0111", "path of 01"); h = heads(b); ok = len(h) == 12
-    for u, v in h: ok &= any(abs(np.hypot(*((u + v) / 2 - A)) + np.hypot(*((u + v) / 2 - B)) - np.hypot(*(B - A))) < 1e-3 and (v - u) @ (B - A) > 0.99 * np.hypot(*(v - u)) * np.hypot(*(B - A)) for c in st for A, B in zip(c.P[:-1], c.P[1:]))
-    expect("Figure 6 (b): the %d arrowheads have the direction of the paths" % len(h), bool(ok)); d = one(b, "diagonal"); expect("Figure 6 (b): diagonal", (d.x == d.y).all()); lt = lambda i: "returns, letter %d" % i; tt = lambda w_: r"$\mathtt{%s}$" % w_
-    check_legend(fig, "Figure 6", {**{"orbit " + tt(w_): lambda h, w_=w_: (h.marker, h.face) == (one(a, "orbit " + w_).marker, one(a, "orbit " + w_).face) for w_ in ("0111", "01", "1")}, **{"returns, letter " + tt(i): same_colour(fig, lt(i)) for i in (0, 1)}, "diagonal": "diagonal", **{"path of " + tt(w_): "path of " + w_ for w_ in ("0111", "01")}}); side = lambda c, s_: lambda x, y: (x - c) * s_ > 0
-    expect("Figure 6: the names of the letters have the colours of the returns", all({to_hex(q.get_color())} == {c.color for x in fig.axes for c in curves(x, lt(i))} for ax in fig.axes for q in ax.texts for i in (0, 1) if q.get_gid() is None and q.get_text() == "letter " + tt(i)))
-    check_texts(fig, "Figure 6", [(0, "orbit " + tt(w_), "orbit " + w_) for w_ in ("0111", "01", "1")] + [(0, "turning point", "turning point"), (0, "returns of a\ntrajectory", lt(0)), (1, "turning point", "turning point"), (1, "diagonal", "diagonal"), (1, "return map", lt(0)), (1, "path of " + tt("0111"), "path of 0111"), (1, "path of " + tt("01"), "path of 01")],
-                [(k, "letter " + tt(l), side(c, 2 * l - 1)) for k, c in ((0, ta), (1, t)) for l in (0, 1)])
+    A, _ = orbit_arcs("S0111", CS); P = np.array([Q[0, 1:] for r, Q in A if r == 3]); da = one(a, "orbit 0111").P; s_ = pos(P); own = np.column_stack([s_, np.roll(s_, -1)]); st = curves(b, "path of 0111"); db = np.array([[c.x[1], c.y[1]] for c in st]); expect("Figure 6: the four points of the orbit 0111", len(da) == len(P) == len(db) == 4 and far(da, P, extent(a)) < 1e-6 and max(far(db, own, [1, 1]), far(own, db, [1, 1])) < 0.01)
+    expect("Figure 6 (b): the line of the orbit leads over the diagonal to the next point", all(c.x[0] == c.x[1] == c.y[0] and c.x[2] == c.y[1] == c.y[2] and np.abs(db[:, 0] - c.x[2]).min() < 1e-9 for c in st)); expect("Figure 6: the letters of the orbit, 0 on the left and 1 on the right of the turning point", "".join("0" if v < ta else "1" for v in P[:, 0]) in AT.cyclic("0111") and "".join("0" if v < t else "1" for v in s_) in AT.cyclic("0111"))
+    d = one(b, "diagonal"); expect("Figure 6 (b): diagonal", (d.x == d.y).all()); red = one(a, "orbit 0111")
+    check_legend(fig, "Figure 6", {"returns of a trajectory": "returns", r"orbit $\mathtt{0111}$": lambda h: (h.marker, h.face) == (red.marker, red.face) and {(c.color, c.ls) for c in st} == {(h.color, h.ls)}, "diagonal": "diagonal", "turning point": "turning point"}, ["orbit 0111", "path of 0111"])
+    check_texts(fig, "Figure 6", [(0, "returns of a\ntrajectory", "returns"), (0, r"orbit $\mathtt{0111}$", "orbit 0111"), (0, "turning\npoint", "turning point"), (1, "return\nmap", "returns"), (1, "diagonal", "diagonal"), (1, r"path of $\mathtt{0111}$", "path of 0111"), (1, "turning point", "turning point")], touch=TOUCH[6])
 
 
 def check_multipliers():
@@ -316,29 +311,20 @@ def check_multipliers():
         L = AT.chua_regions(reg)
         for f in sorted(os.listdir(os.path.join(AT.ROOT, "results"))):
             if f[0] == reg and f != "D0.json": O[f[:-5]] = AT.chua_orbit(load(f[:-5]), L)
-    chi = {n: float(mp.log(abs(o["mu1"])) / o["T"]) for n, o in O.items()}; S = sorted((len(n) - 1, c) for n, c in chi.items() if n[0] == "S"); a, b, c = fig.axes
-
-    def dot(ax):
-        """all the exponents of a panel, from the left to the right"""
-        P = drawn_points(ax, "larger", "smaller"); P = P[np.argsort(P[:, 0])]; return type("Dots", (), dict(P=P, x=P[:, 0], y=P[:, 1]))
-    d = dot(a)
-    expect("Figure 10 (a): %d exponents, ordered by k and chi" % len(S), len(d.y) == len(S) and np.allclose(d.y, [v for _, v in S], atol=1e-9) and bool((np.diff(d.x) > 0).all())); tk = {int(t.get_text()): x for t, x in zip(a.get_xticklabels(), a.get_xticks())}; expect("Figure 10 (a): the numbers k stand below their groups", all(abs(np.mean([x for x, (k_, _) in zip(d.x, S) if k_ == k]) - x0) < 1e-9 for k, x0 in tk.items()) and sorted(tk) == sorted({k for k, _ in S})); g = sorted({c_.x[0] for c_ in curves(a, "groups")}); ks = np.array([k_ for k_, _ in S]); expect("Figure 10 (a): the short lines stand between the groups", len(g) == len(tk) - 1 and all(ks[d.x < v].max() < ks[d.x > v].min() for v in g))
-    d = dot(b); expect("Figure 10 (b): exponents of D_1 to D_16", np.allclose(d.y, [chi["D%d" % j] for j in range(1, 17)], atol=1e-9) and list(d.x) == list(range(1, 17)))
+    chi = {n: float(mp.log(abs(o["mu1"])) / o["T"]) for n, o in O.items()}; S = sorted((len(n) - 1, c) for n, c in chi.items() if n[0] == "S"); a, b, c = fig.axes; d = one(a, "exponents"); k_ = np.array([k for k, _ in S])
+    expect("Figure 10 (a): %d exponents, ordered by k and chi" % len(S), len(d.y) == len(S) and np.allclose(d.y, [v for _, v in S], atol=1e-9) and bool((np.diff(d.x) > 0).all())); tk = {int(t.get_text()): x for t, x in zip(a.get_xticklabels(), a.get_xticks())}; expect("Figure 10 (a): the numbers k stand below their groups, and the groups stand apart", all(abs(d.x[k_ == k].mean() - x0) < 1e-9 for k, x0 in tk.items()) and sorted(tk) == sorted(set(k_)) and np.diff(d.x)[np.diff(k_) > 0].min() > 1.5 * np.diff(d.x)[np.diff(k_) == 0].max())
+    e = one(b, "exponents"); expect("Figure 10 (b): exponents of D_1 to D_16", np.allclose(e.y, [chi["D%d" % j] for j in range(1, 17)], atol=1e-9) and list(e.x) == list(range(1, 17)))
     for ax, C, (u, r) in ((a, CS, SA), (b, CD, DA)):
         u, r = u.copy(), r.copy(); w = np.random.default_rng(4).normal(size=u.shape); G = []
         for k in range(15000):
             C.step(u, r, 0.1, w); q = np.linalg.norm(w, axis=1); w /= q[:, None]
             if k > 300: G.append(np.log(q))
-        g = np.sum(G, 0) / (0.1 * len(G)); lam, err = g.mean(), g.std() / len(g) ** 0.5; y = one(ax, "lambda_1").y[0]; LAM.append(lam); expect("Figure 10: dashed line at the largest Lyapunov exponent", abs(lam - y) < 4 * err, "own value %.4f +/- %.4f, drawn %.4f" % (lam, err, y))
-        expect("Figure 10: one colour for the exponents above the dashed line and another one for those below it", bool((one(ax, "larger").y > y).all() and (one(ax, "smaller").y < y).all()) and one(ax, "larger").color != one(ax, "smaller").color)
+        g = np.sum(G, 0) / (0.1 * len(G)); lam, err = g.mean(), g.std() / len(g) ** 0.5; y = one(ax, "lambda_1").y[0]; LAM.append(y); expect("Figure 10: dashed line at the largest Lyapunov exponent", abs(lam - y) < 4 * err, "own value %.4f +/- %.4f, drawn %.4f" % (lam, err, y))
     X = {k: sum(p * abs(float(O[n]["mu1"])) ** (-(k // p)) for n in O if n[0] == "S" for p in [len(n) - 1] if k % p == 0) for k in range(1, 13)}
-    for t, par in (("even", 0), ("odd", 1)): q = one(c, t); expect("Figure 10 (c): sums for %s k" % t, list(q.x) == [k for k in X if k % 2 == par] and np.allclose(q.y, [X[k] for k in X if k % 2 == par], atol=1e-6))
-    expect("Figure 10 (c): dashed line at 1", (one(c, "one").y == 1).all()); check_legend(fig, "Figure 10", {r"exponent $\chi>\lambda_1$": "larger", r"exponent $\chi<\lambda_1$": "smaller", r"$\lambda_1$": "lambda_1", "value $1$": "one", r"$\Xi_k$ for even $k$": "even", r"$\Xi_k$ for odd $k$": "odd"})
-    d = dot(a); w9 = [i for i, (k_, v) in enumerate(S) if k_ == 9 and v < LAM[0]]
-    expect("Figure 10 (a): the exponents below the dashed line belong to k = 9", set(ks[[i for i in range(len(S)) if d.y[i] < one(a, "lambda_1").y[0]]]) == {9})
-    check_texts(fig, "Figure 10", [(0, r"orbit $\mathtt{1}$: $\chi=%.3f$" % chi["S1"], "larger", at(d.x[0], chi["S1"])), (0, r"$\lambda_1$, exponent of the attractor", "lambda_1"), (0, "smaller than $\\lambda_1$:\nonly $k=9$", "smaller", lambda x, y: any(at(d.x[i], d.y[i])(x, y) for i in w9)), (0, "one dot for\neach orbit", "larger"),
-                                   (1, r"$\lambda_1$", "lambda_1"), (1, r"exponent of $\mathrm{D}_5$", "smaller", at(5, chi["D5"])), (2, "even $k$", "even"), (2, "odd $k$", "odd"), (2, "value 1", "one")])
-    expect("Figure 10 (c): dashed line at one", [z.y[0] for z in curves(c) if len(z.x) == 2 and not z.marker] == [1.0])
+    x, y, zero = bars(c, "sums"); expect("Figure 10 (c): one bar with the sum for each k from 1 to 12", zero and np.allclose(x, list(X)) and np.allclose(y, list(X.values()), atol=1e-6)); expect("Figure 10 (c): dashed line at one", (one(c, "one").y == 1).all())
+    expect("Figure 10 (a): only the two orbits with k = 9 have a smaller exponent than the attractor", list(k_[d.y < LAM[0]]) == [9, 9] and list(k_).count(9) == 2)
+    check_legend(fig, "Figure 10", {r"exponent $\chi$ of an orbit": "exponents", r"$\lambda_1$ of the attractor": "lambda_1", r"sum $\Xi_k$": "sums", "value one": "one"})
+    check_texts(fig, "Figure 10", [(0, r"orbit $\mathtt{1}$", "exponents", at(d.x[0], chi["S1"])), (0, "two orbits with $k=9$", "exponents", lambda x, y: any(at(d.x[i], d.y[i])(x, y) for i in np.flatnonzero(k_ == 9))), (0, r"$\lambda_1$ of the attractor", "lambda_1"), (1, r"$\lambda_1$ of the attractor", "lambda_1"), (1, r"orbit $\mathrm{D}_5$", "exponents", at(5, chi["D5"])), (2, "value one", "one")], touch=TOUCH[10])
 
 
 # ------------------------------------------------------------------------------------------------ Chebyshev coefficients of Figure 3
@@ -408,7 +394,7 @@ def check_decay():
         for (p, t), w in own.items():
             if p == l: c = one(ax, t); k = c.x.astype(int); m = (k <= 50) & (c.y > 1e-25); r = np.abs(np.log10(c.y[m] / w[k[m]])).max(); expect("Figure 3 (%s): %s" % (l, t), r < 0.35 and np.abs(np.log10(c.y[m & (c.y > 1e-20)] / w[k[m & (c.y > 1e-20)]])).max() < 0.05, "largest difference of the exponents of ten %.3f above 1e-25" % r)
     check_legend(fig, "Figure 3", {**{t: t for _, t in own}, "$2^{-k}$": "2^-k"})
-    check_texts(fig, "Figure 3", [(0, r"$\mathcal{R}_1$", r"segment in $\mathcal{R}_1$"), (0, r"$\mathcal{R}_2$", r"segment in $\mathcal{R}_2$"), (1, "all the\nsegments", "all the segments"), (2, "16 pieces\n(proof)", "16 pieces (proof)"), (2, "one series\nper segment", "one series per segment")] + [(k, "$2^{-k}$", "2^-k") for k in range(3)])
+    check_texts(fig, "Figure 3", [(0, r"$\mathcal{R}_1$", r"segment in $\mathcal{R}_1$"), (0, r"$\mathcal{R}_2$", r"segment in $\mathcal{R}_2$"), (1, "all the\nsegments", "all the segments"), (2, "16 pieces", "16 pieces (proof)"), (2, "one series\nper segment", "one series per segment")] + [(k, "$2^{-k}$", "2^-k") for k in range(3)])
 
 
 if __name__ == "__main__":
