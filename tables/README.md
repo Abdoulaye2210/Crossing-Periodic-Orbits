@@ -187,54 +187,60 @@ Relative radius of the enclosure of the multiplier $\mu$ of the Filippov orbits 
 
 Sizes of the proofs in four settings: truncation order $m$, number of pieces $P$ and number of unknowns $N$; $M$ is the number of segments. The dash for the last spiral orbit means that the setting was not run: it would need about 15000 unknowns and more memory than our machine has. [CSV](csv/table_09_comparison_sizes.csv)
 
-| orbit | M | pieces, scaled: m | pieces, scaled: P | pieces, scaled: N | one series, scaled: m | one series, scaled: N | one series, unscaled: m | one series, unscaled: N | pieces, unscaled: m | pieces, unscaled: P | pieces, unscaled: N |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Γ<sub>1</sub> | 2 | 24 | 3 | 148 | 24 | 100 | 24 | 100 | 32 | 3 | 196 |
-| Γ<sub>2</sub> | 2 | 24 | 5 | 244 | 32 | 132 | 32 | 132 | 32 | 4 | 260 |
-| Γ<sub>3</sub> | 2 | 24 | 6 | 292 | 64 | 260 | 64 | 260 | 28 | 5 | 284 |
-| 1 | 2 | 32 | 2 | 198 | 24 | 150 | 48 | 294 | 16 | 20 | 966 |
-| 01 | 4 | 32 | 4 | 396 | 24 | 300 | 48 | 588 | 16 | 38 | 1836 |
-| 0111 | 8 | 32 | 8 | 792 | 24 | 600 | 48 | 1176 | 16 | 77 | 3720 |
-| 01010111 | 16 | 32 | 16 | 1584 | 24 | 1200 | 48 | 2352 | 16 | 155 | 7488 |
-| 0101111111011111 | 32 | 32 | 34 | 3360 | 24 | 2400 | 48 | 4704 | – | – | – |
-| D<sub>1</sub> | 2 | 32 | 2 | 198 | 24 | 150 | 24 | 150 | 20 | 6 | 366 |
-| D<sub>3</sub> | 6 | 32 | 7 | 690 | 24 | 450 | 24 | 450 | 20 | 19 | 1158 |
-| D<sub>7</sub> | 16 | 24 | 28 | 2064 | 24 | 1200 | 32 | 1584 | 28 | 41 | 3492 |
-| D<sub>16</sub> | 24 | 32 | 35 | 3432 | 48 | 3528 | 48 | 3528 | 20 | 99 | 6012 |
+<table>
+<tr><th rowspan="2">orbit</th><th rowspan="2">M</th><th colspan="3">pieces, scaled</th><th colspan="2">one series, scaled</th><th colspan="2">one series, unscaled</th><th colspan="3">pieces, unscaled</th></tr>
+<tr><th>m</th><th>P</th><th>N</th><th>m</th><th>N</th><th>m</th><th>N</th><th>m</th><th>P</th><th>N</th></tr>
+<tr><td>Γ<sub>1</sub></td><td>2</td><td>24</td><td>3</td><td>148</td><td>24</td><td>100</td><td>24</td><td>100</td><td>32</td><td>3</td><td>196</td></tr>
+<tr><td>Γ<sub>2</sub></td><td>2</td><td>24</td><td>5</td><td>244</td><td>32</td><td>132</td><td>32</td><td>132</td><td>32</td><td>4</td><td>260</td></tr>
+<tr><td>Γ<sub>3</sub></td><td>2</td><td>24</td><td>6</td><td>292</td><td>64</td><td>260</td><td>64</td><td>260</td><td>28</td><td>5</td><td>284</td></tr>
+<tr><td>1</td><td>2</td><td>32</td><td>2</td><td>198</td><td>24</td><td>150</td><td>48</td><td>294</td><td>16</td><td>20</td><td>966</td></tr>
+<tr><td>01</td><td>4</td><td>32</td><td>4</td><td>396</td><td>24</td><td>300</td><td>48</td><td>588</td><td>16</td><td>38</td><td>1836</td></tr>
+<tr><td>0111</td><td>8</td><td>32</td><td>8</td><td>792</td><td>24</td><td>600</td><td>48</td><td>1176</td><td>16</td><td>77</td><td>3720</td></tr>
+<tr><td>01010111</td><td>16</td><td>32</td><td>16</td><td>1584</td><td>24</td><td>1200</td><td>48</td><td>2352</td><td>16</td><td>155</td><td>7488</td></tr>
+<tr><td>0101111111011111</td><td>32</td><td>32</td><td>34</td><td>3360</td><td>24</td><td>2400</td><td>48</td><td>4704</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>D<sub>1</sub></td><td>2</td><td>32</td><td>2</td><td>198</td><td>24</td><td>150</td><td>24</td><td>150</td><td>20</td><td>6</td><td>366</td></tr>
+<tr><td>D<sub>3</sub></td><td>6</td><td>32</td><td>7</td><td>690</td><td>24</td><td>450</td><td>24</td><td>450</td><td>20</td><td>19</td><td>1158</td></tr>
+<tr><td>D<sub>7</sub></td><td>16</td><td>24</td><td>28</td><td>2064</td><td>24</td><td>1200</td><td>32</td><td>1584</td><td>28</td><td>41</td><td>3492</td></tr>
+<tr><td>D<sub>16</sub></td><td>24</td><td>32</td><td>35</td><td>3432</td><td>48</td><td>3528</td><td>48</td><td>3528</td><td>20</td><td>99</td><td>6012</td></tr>
+</table>
 
 ## Table 10
 
 The proofs of Table 9: bound $Z_1$, radius $r_{\min}$ and wall clock time $t$ in seconds, Newton's method included. [CSV](csv/table_10_comparison_times.csv)
 
-| orbit | pieces, scaled: Z<sub>1</sub> | pieces, scaled: r<sub>min</sub> | pieces, scaled: t | one series, scaled: Z<sub>1</sub> | one series, scaled: r<sub>min</sub> | one series, scaled: t |
-|---|---|---|---|---|---|---|
-| Γ<sub>1</sub> | 0.23 | 9·10<sup>−15</sup> | 0.1 | 0.47 | 2·10<sup>−13</sup> | 0.1 |
-| Γ<sub>2</sub> | 0.21 | 5·10<sup>−14</sup> | 0.3 | 0.32 | 5·10<sup>−13</sup> | 0.2 |
-| Γ<sub>3</sub> | 0.21 | 4·10<sup>−13</sup> | 0.4 | 0.15 | 7·10<sup>−13</sup> | 0.3 |
-| 1 | 0.22 | 5·10<sup>−16</sup> | 0.2 | 0.29 | 1·10<sup>−15</sup> | 0.1 |
-| 01 | 0.23 | 7·10<sup>−16</sup> | 0.3 | 0.31 | 2·10<sup>−15</sup> | 0.2 |
-| 0111 | 0.24 | 7·10<sup>−16</sup> | 1.3 | 0.32 | 3·10<sup>−15</sup> | 0.7 |
-| 01010111 | 0.24 | 7·10<sup>−16</sup> | 6.4 | 0.32 | 3·10<sup>−15</sup> | 2.8 |
-| 0101111111011111 | 0.23 | 6·10<sup>−16</sup> | 22 | 0.33 | 4·10<sup>−15</sup> | 9.8 |
-| D<sub>1</sub> | 0.19 | 5·10<sup>−16</sup> | 0.1 | 0.25 | 2·10<sup>−15</sup> | 0.1 |
-| D<sub>3</sub> | 0.21 | 5·10<sup>−16</sup> | 0.9 | 0.32 | 2·10<sup>−14</sup> | 0.4 |
-| D<sub>7</sub> | 0.19 | 6·10<sup>−16</sup> | 8.8 | 0.38 | 3·10<sup>−13</sup> | 5.9 |
-| D<sub>16</sub> | 0.22 | 9·10<sup>−16</sup> | 27 | 0.38 | 8·10<sup>−15</sup> | 28 |
+<table>
+<tr><th rowspan="2">orbit</th><th colspan="3">pieces, scaled</th><th colspan="3">one series, scaled</th></tr>
+<tr><th>Z<sub>1</sub></th><th>r<sub>min</sub></th><th>t</th><th>Z<sub>1</sub></th><th>r<sub>min</sub></th><th>t</th></tr>
+<tr><td>Γ<sub>1</sub></td><td>0.23</td><td>9·10<sup>−15</sup></td><td>0.1</td><td>0.47</td><td>2·10<sup>−13</sup></td><td>0.1</td></tr>
+<tr><td>Γ<sub>2</sub></td><td>0.21</td><td>5·10<sup>−14</sup></td><td>0.3</td><td>0.32</td><td>5·10<sup>−13</sup></td><td>0.2</td></tr>
+<tr><td>Γ<sub>3</sub></td><td>0.21</td><td>4·10<sup>−13</sup></td><td>0.4</td><td>0.15</td><td>7·10<sup>−13</sup></td><td>0.3</td></tr>
+<tr><td>1</td><td>0.22</td><td>5·10<sup>−16</sup></td><td>0.2</td><td>0.29</td><td>1·10<sup>−15</sup></td><td>0.1</td></tr>
+<tr><td>01</td><td>0.23</td><td>7·10<sup>−16</sup></td><td>0.3</td><td>0.31</td><td>2·10<sup>−15</sup></td><td>0.2</td></tr>
+<tr><td>0111</td><td>0.24</td><td>7·10<sup>−16</sup></td><td>1.3</td><td>0.32</td><td>3·10<sup>−15</sup></td><td>0.7</td></tr>
+<tr><td>01010111</td><td>0.24</td><td>7·10<sup>−16</sup></td><td>6.4</td><td>0.32</td><td>3·10<sup>−15</sup></td><td>2.8</td></tr>
+<tr><td>0101111111011111</td><td>0.23</td><td>6·10<sup>−16</sup></td><td>22</td><td>0.33</td><td>4·10<sup>−15</sup></td><td>9.8</td></tr>
+<tr><td>D<sub>1</sub></td><td>0.19</td><td>5·10<sup>−16</sup></td><td>0.1</td><td>0.25</td><td>2·10<sup>−15</sup></td><td>0.1</td></tr>
+<tr><td>D<sub>3</sub></td><td>0.21</td><td>5·10<sup>−16</sup></td><td>0.9</td><td>0.32</td><td>2·10<sup>−14</sup></td><td>0.4</td></tr>
+<tr><td>D<sub>7</sub></td><td>0.19</td><td>6·10<sup>−16</sup></td><td>8.8</td><td>0.38</td><td>3·10<sup>−13</sup></td><td>5.9</td></tr>
+<tr><td>D<sub>16</sub></td><td>0.22</td><td>9·10<sup>−16</sup></td><td>27</td><td>0.38</td><td>8·10<sup>−15</sup></td><td>28</td></tr>
+</table>
 
-| orbit | one series, unscaled: Z<sub>1</sub> | one series, unscaled: r<sub>min</sub> | one series, unscaled: t | pieces, unscaled: Z<sub>1</sub> | pieces, unscaled: r<sub>min</sub> | pieces, unscaled: t |
-|---|---|---|---|---|---|---|
-| Γ<sub>1</sub> | 0.55 | 5·10<sup>−14</sup> | 0.1 | 0.21 | 8·10<sup>−15</sup> | 0.1 |
-| Γ<sub>2</sub> | 0.67 | 9·10<sup>−13</sup> | 0.2 | 0.22 | 5·10<sup>−14</sup> | 0.3 |
-| Γ<sub>3</sub> | 0.38 | 3·10<sup>−13</sup> | 0.3 | 0.21 | 2·10<sup>−13</sup> | 0.2 |
-| 1 | 0.86 | 8·10<sup>−15</sup> | 0.3 | 0.24 | 1·10<sup>−15</sup> | 1.6 |
-| 01 | 0.93 | 3·10<sup>−14</sup> | 0.7 | 0.26 | 7·10<sup>−16</sup> | 5.5 |
-| 0111 | 0.96 | 6·10<sup>−14</sup> | 3.9 | 0.28 | 2·10<sup>−15</sup> | 29 |
-| 01010111 | 0.96 | 5·10<sup>−14</sup> | 12 | 0.30 | 2·10<sup>−15</sup> | 146 |
-| 0101111111011111 | 0.98 | 2·10<sup>−13</sup> | 51 | – | – | – |
-| D<sub>1</sub> | 0.59 | 3·10<sup>−15</sup> | 0.1 | 0.23 | 4·10<sup>−16</sup> | 0.4 |
-| D<sub>3</sub> | 0.74 | 6·10<sup>−14</sup> | 0.4 | 0.23 | 4·10<sup>−16</sup> | 2.2 |
-| D<sub>7</sub> | 0.67 | 2·10<sup>−15</sup> | 11 | 0.24 | 4·10<sup>−16</sup> | 36 |
-| D<sub>16</sub> | 0.89 | 4·10<sup>−14</sup> | 28 | 0.24 | 5·10<sup>−16</sup> | 110 |
+<table>
+<tr><th rowspan="2">orbit</th><th colspan="3">one series, unscaled</th><th colspan="3">pieces, unscaled</th></tr>
+<tr><th>Z<sub>1</sub></th><th>r<sub>min</sub></th><th>t</th><th>Z<sub>1</sub></th><th>r<sub>min</sub></th><th>t</th></tr>
+<tr><td>Γ<sub>1</sub></td><td>0.55</td><td>5·10<sup>−14</sup></td><td>0.1</td><td>0.21</td><td>8·10<sup>−15</sup></td><td>0.1</td></tr>
+<tr><td>Γ<sub>2</sub></td><td>0.67</td><td>9·10<sup>−13</sup></td><td>0.2</td><td>0.22</td><td>5·10<sup>−14</sup></td><td>0.3</td></tr>
+<tr><td>Γ<sub>3</sub></td><td>0.38</td><td>3·10<sup>−13</sup></td><td>0.3</td><td>0.21</td><td>2·10<sup>−13</sup></td><td>0.2</td></tr>
+<tr><td>1</td><td>0.86</td><td>8·10<sup>−15</sup></td><td>0.3</td><td>0.24</td><td>1·10<sup>−15</sup></td><td>1.6</td></tr>
+<tr><td>01</td><td>0.93</td><td>3·10<sup>−14</sup></td><td>0.7</td><td>0.26</td><td>7·10<sup>−16</sup></td><td>5.5</td></tr>
+<tr><td>0111</td><td>0.96</td><td>6·10<sup>−14</sup></td><td>3.9</td><td>0.28</td><td>2·10<sup>−15</sup></td><td>29</td></tr>
+<tr><td>01010111</td><td>0.96</td><td>5·10<sup>−14</sup></td><td>12</td><td>0.30</td><td>2·10<sup>−15</sup></td><td>146</td></tr>
+<tr><td>0101111111011111</td><td>0.98</td><td>2·10<sup>−13</sup></td><td>51</td><td>–</td><td>–</td><td>–</td></tr>
+<tr><td>D<sub>1</sub></td><td>0.59</td><td>3·10<sup>−15</sup></td><td>0.1</td><td>0.23</td><td>4·10<sup>−16</sup></td><td>0.4</td></tr>
+<tr><td>D<sub>3</sub></td><td>0.74</td><td>6·10<sup>−14</sup></td><td>0.4</td><td>0.23</td><td>4·10<sup>−16</sup></td><td>2.2</td></tr>
+<tr><td>D<sub>7</sub></td><td>0.67</td><td>2·10<sup>−15</sup></td><td>11</td><td>0.24</td><td>4·10<sup>−16</sup></td><td>36</td></tr>
+<tr><td>D<sub>16</sub></td><td>0.89</td><td>4·10<sup>−14</sup></td><td>28</td><td>0.24</td><td>5·10<sup>−16</sup></td><td>110</td></tr>
+</table>
 
 ## Table 11
 
@@ -253,7 +259,7 @@ The second proof for the orbits of Chua's circuit: number of orbits, numbers of 
 
 ## Table 12
 
-Averages over the periodic orbits in the spiral regime: number of orbits with $k$ returns, number of points of $\mathrm{Fix}_k$, the sum $\Xi_k$, the weighted average $\lambda^{(k)}$, and the average of $k^{-1}\log\lvert \Lambda\rvert$ with equal weights divided by the mean return time. [CSV](csv/table_12_spiral_averages.csv)
+Averages over the periodic orbits in the spiral regime: number of orbits with $k$ returns, number of points of $\mathrm{Fix}_k$, the sum $\Xi_k$, the weighted average $\lambda^{(k)}$, and the average of $k^{-1}\,\log\lvert \Lambda\rvert$ with equal weights divided by the mean return time. [CSV](csv/table_12_spiral_averages.csv)
 
 | k | orbits | points | Ξ<sub>k</sub> | λ<sup>(k)</sup> | equal weights |
 |---|---|---|---|---|---|
