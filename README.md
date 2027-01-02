@@ -21,6 +21,34 @@ are in the repository [Periodic-Orbits-Recurrent-Networks](https://github.com/Ab
 *Six of the seventeen proved periodic orbits of Chua's circuit in the double scroll regime, those of Figure 8 of the paper, over a simulated
 trajectory. The program `docs/orbits.py` draws this picture from the files in `results/`.*
 
+## The paper
+
+**Abstract.** We give computer-assisted proofs of the existence of crossing periodic orbits of piecewise-smooth systems with polynomial vector fields, and
+we determine the regions they visit, their minimal periods and their Floquet multipliers. Existence follows from a Newton-Kantorovich
+argument on Chebyshev coefficients with explicit estimates. This argument gives only a closed chain of arcs, and we show by an example that
+such a chain need not be an orbit. A second step, in interval arithmetic, therefore certifies that every arc stays in its region and crosses
+the switching set transversally. The multipliers are enclosed by explicit formulas in the plane and for continuous piecewise-linear systems,
+and in any dimension from the derivative already used in the existence proof. The method needs neither a closed form of the flow nor a
+rigorous integrator. We show that a planar Filippov system has four nested periodic orbits, three of them proved for the first time and one
+with a sliding segment, and we follow them over an interval of parameters together with their stability types. A separate program confirms
+the existence of the four orbits in exact integer arithmetic, without any rounding. For Chua's circuit we obtain forty-five saddle orbits,
+or eighty-eight with their mirror images, with up to thirty-two crossings per period; in the spiral regime they include every orbit with at
+most twelve turns that a one-dimensional model of the return map predicts. For two of them an earlier proof of this kind used 210 and 410
+coefficients per arc, and ours needs only 24. A second proof with the closed form of the flow gives the same periods and multipliers, within
+the error bounds, for all forty-five orbits. For the Lorenz system with a relay, which is nonlinear and discontinuous in dimension three, we
+obtain a periodic orbit for every symbolic sequence of length two to six. Each orbit is given by explicit series with an error below
+10<sup>−12</sup>, and all the proofs can be checked again from stored data. The companion paper uses the certificate for chaotic recurrent
+neural networks and proves the existence of hundreds of unstable periodic orbits, in networks with up to ninety-six units.
+
+| | |
+|---|---|
+| Author | Abdoulaye Thiam |
+| Length | 76 pages, 10 figures, 14 tables |
+| Keywords | Piecewise-smooth systems, Filippov systems, Chua's circuit, periodic orbits, computer-assisted proofs, Chebyshev series, Floquet multipliers |
+| Subjects | Dynamical Systems (math.DS); Numerical Analysis (math.NA); Chaotic Dynamics (nlin.CD) |
+| MSC 2020 | 37C27, 65G40 (primary); 34A36, 37M21, 65L60, 94C05 (secondary) |
+| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
 ## What is proved
 
 | System | Orbits | In the paper | Files |
